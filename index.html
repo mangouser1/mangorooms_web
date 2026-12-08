@@ -152,13 +152,37 @@
     .trailer-meta { display: flex; justify-content: space-between; gap: 15px; padding: 13px 5px 3px; color: var(--muted); font-size: 8px; letter-spacing: .15em; }
     .trailer-meta span:last-child { color: #d98273; }
     .latest-section { border-top: 1px solid rgba(230,216,95,.12); background: linear-gradient(180deg, rgba(8,9,6,.3), transparent); }
-    .updates-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; align-items: stretch; }
+    .updates-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; max-width: 880px; margin: 0 auto; align-items: stretch; }
     .update-card { min-width: 0; min-height: 205px; height: 100%; padding: 20px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(214,197,74,.055), rgba(13,14,9,.65)); display: flex; flex-direction: column; }
     .update-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); font-size: 8px; letter-spacing: .14em; }
     .update-meta span { color: var(--red); }
-    .update-card h3 { margin: 29px 0 8px; color: var(--paper); font: 22px/1.2 var(--serif); }
-    .update-card p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.9; }
+    .update-title { width: fit-content; max-width: 100%; margin: 24px 0 8px; padding: 0; border: 0; color: var(--paper); background: transparent; text-align: left; cursor: pointer; font: 22px/1.2 var(--serif); }
+    .update-title:hover, .update-title:focus-visible { color: var(--yellow); outline: none; text-shadow: 0 0 14px rgba(230,216,95,.18); }
+    .update-card p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.9; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .update-foot { margin-top: auto; padding-top: 22px; color: var(--acid); font-size: 8px; letter-spacing: .15em; }
+    .database-status { margin: 18px auto 0; max-width: 880px; color: #76745f; font-size: 8px; letter-spacing: .14em; text-align: right; }
+    .database-status[data-state="online"] { color: var(--acid); }
+    .database-status[data-state="error"] { color: #d98273; }
+    .admin-hotspot { position: fixed; z-index: 40; left: 0; bottom: 0; width: 68px; height: 68px; padding: 0; border: 0; background: transparent; opacity: 0; cursor: default; }
+    .site-dialog { width: min(560px, calc(100% - 28px)); max-width: 560px; max-height: min(82vh, 760px); padding: 0; border: 1px solid rgba(230,216,95,.55); color: var(--paper); background: rgba(10,11,7,.98); box-shadow: 0 26px 90px rgba(0,0,0,.7); }
+    .site-dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(4px); }
+    .dialog-inner { position: relative; padding: 30px; }
+    .dialog-close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 1px solid var(--line); color: var(--muted); background: transparent; cursor: pointer; }
+    .dialog-kicker { margin: 0 40px 15px 0; color: var(--red); font-size: 9px; letter-spacing: .18em; }
+    .site-dialog h2 { margin: 0 35px 16px 0; color: var(--yellow); font: 30px/1.2 var(--serif); }
+    .dialog-time { display: block; margin-bottom: 22px; color: var(--muted); font-size: 9px; letter-spacing: .15em; }
+    .dialog-copy { margin: 0; color: #c3bea1; font-size: 11px; line-height: 2.1; white-space: pre-wrap; }
+    .dialog-form { display: grid; gap: 12px; }
+    .dialog-form label { display: grid; gap: 7px; color: var(--acid); font-size: 9px; letter-spacing: .13em; }
+    .dialog-form input, .dialog-form textarea { width: 100%; border: 1px solid rgba(230,216,95,.24); padding: 11px 12px; outline: 0; color: var(--paper); background: rgba(0,0,0,.42); font: 11px/1.8 var(--mono); letter-spacing: .04em; }
+    .dialog-form input:focus, .dialog-form textarea:focus { border-color: var(--yellow); }
+    .dialog-form textarea { min-height: 130px; resize: vertical; }
+    .dialog-submit { min-height: 46px; border: 1px solid rgba(230,216,95,.65); color: var(--yellow); background: rgba(230,216,95,.08); font: 10px var(--mono); letter-spacing: .13em; cursor: pointer; }
+    .dialog-submit:hover:not(:disabled) { background: rgba(230,216,95,.17); }
+    .dialog-submit:disabled { opacity: .5; cursor: wait; }
+    .dialog-error { min-height: 18px; margin: 0; color: #e98278; font-size: 9px; line-height: 1.7; }
+    .dialog-note { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.8; }
+    [hidden] { display: none !important; }
 
     .site-footer { border-top: 1px solid var(--line); padding: 27px 0 38px; color: #74715d; font-size: 8px; letter-spacing: .16em; }
     .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -204,7 +228,9 @@
       .section { padding: 72px 0; }
       .section-head { display: block; margin-bottom: 25px; }
       .section-intro { margin-top: 18px; }
-      .level-grid, .archive-grid, .updates-grid { grid-template-columns: 1fr; gap: 12px; }
+      .level-grid, .archive-grid { grid-template-columns: 1fr; gap: 12px; }
+      .update-card { min-height: 190px; padding: 17px; }
+      .dialog-inner { padding: 24px 20px; }
       .level-card { min-height: 220px; }
       .archive-image img { aspect-ratio: 16 / 10; }
       .footer-row { align-items: flex-start; flex-direction: column; gap: 10px; }
@@ -239,7 +265,7 @@
           <p class="hero-jp">友だちと、出口を奪い合え。</p>
           <p class="hero-note">オンライン対戦 — 終わらない迷路で生き残れ。<br>最後に戻れるのは、ひとりだけ。</p>
           <div class="hero-actions">
-            <a class="button button--primary" href="#level"><span class="button-arrow">▶</span> 探索をはじめる</a>
+            <a class="button button--primary" href="https://mangouser1.github.io/-/" target="_blank" rel="noopener noreferrer"><span class="button-arrow">▶</span> ゲームをプレイ</a>
             <a class="button" href="#archive">記録映像を見る <span class="button-arrow">↘</span></a>
           </div>
         </div>
@@ -314,35 +340,55 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div><p class="section-kicker">04 / LATEST TRANSMISSION</p><h2>最新情報</h2></div>
-          <p class="section-intro">新たに受信した記録。<br>信号の向こうで、何かが動いている。</p>
+          <p class="section-intro">オンライン対戦の記録。<br>見出しを押すと、詳細が開く。</p>
         </div>
-        <div class="updates-grid">
-          <article class="update-card reveal">
-            <div class="update-meta"><time datetime="2026-12-08">2026.12.08</time><span>ONLINE BATTLE</span></div>
-            <h3>オンライン対戦</h3>
-            <p>友だちと、出口を奪い合え。最後に戻れるのは、ひとりだけ。</p>
-            <div class="update-foot">NEW TRANSMISSION / 001</div>
-          </article>
-          <article class="update-card reveal">
-            <div class="update-meta"><time datetime="2026-12-08">2026.12.08</time><span>TRAILER</span></div>
-            <h3>予告編を追加</h3>
-            <p>回収されたテープの映像を公開。再生中、背後に気をつけて。</p>
-            <div class="update-foot">RECOVERED MEDIA / 002</div>
-          </article>
-          <article class="update-card reveal">
-            <div class="update-meta"><time datetime="2026-12-08">2026.12.08</time><span>LEVEL 00</span></div>
-            <h3>記録映像を更新</h3>
-            <p>出口の先に続く部屋が確認された。撮影者の行方は不明。</p>
-            <div class="update-foot">ARCHIVE UPDATE / 003</div>
-          </article>
-        </div>
+        <div class="updates-grid" id="updates-grid" aria-live="polite"></div>
+        <p class="database-status" id="database-status" data-state="connecting">REMOTE ARCHIVE / CONNECTING</p>
+        <dialog class="site-dialog" id="news-dialog" aria-labelledby="news-detail-title">
+          <div class="dialog-inner">
+            <button class="dialog-close" type="button" data-close-dialog aria-label="閉じる">×</button>
+            <p class="dialog-kicker">ONLINE BATTLE / FULL TRANSMISSION</p>
+            <h2 id="news-detail-title">オンライン対戦</h2>
+            <time class="dialog-time" id="news-detail-date"></time>
+            <p class="dialog-copy" id="news-detail-copy"></p>
+          </div>
+        </dialog>
+        <dialog class="site-dialog" id="admin-dialog" aria-labelledby="admin-dialog-title">
+          <div class="dialog-inner">
+            <button class="dialog-close" type="button" data-close-dialog aria-label="閉じる">×</button>
+            <div id="admin-login-view">
+              <p class="dialog-kicker">RESTRICTED ACCESS / 5 CLICKS</p>
+              <h2 id="admin-dialog-title">記録管理</h2>
+              <form class="dialog-form" id="admin-login-form">
+                <label for="admin-password">PASSCODE<input id="admin-password" type="password" autocomplete="current-password" required></label>
+                <p class="dialog-error" id="admin-login-error" aria-live="polite"></p>
+                <button class="dialog-submit" type="submit">認証する</button>
+              </form>
+            </div>
+            <div id="admin-editor-view" hidden>
+              <p class="dialog-kicker">ONLINE BATTLE ONLY / NEW TRANSMISSION</p>
+              <h2>最新情報を追加</h2>
+              <form class="dialog-form" id="news-editor-form">
+                <label for="news-title">見出し<input id="news-title" maxlength="60" value="オンライン対戦" required></label>
+                <label for="news-body">詳細<textarea id="news-body" maxlength="1200" placeholder="オンライン対戦についての最新情報を入力" required></textarea></label>
+                <p class="dialog-error" id="news-save-status" aria-live="polite"></p>
+                <button class="dialog-submit" id="news-save-button" type="submit">最新情報を保存</button>
+                <p class="dialog-note">保存先: Firebase Realtime Database / onlineBattle</p>
+              </form>
+            </div>
+          </div>
+        </dialog>
+        <button class="admin-hotspot" id="admin-hotspot" type="button" aria-label="左下の空白を5回クリックして管理画面を開く" tabindex="-1"></button>
       </div>
     </section>
 
   </main>
 
   <footer class="site-footer"><div class="wrap footer-row"><span>THE BACKROOMS ARCHIVE &nbsp; / &nbsp; LEVEL 00</span><span>IF YOU HEAR IT, IT HEARS YOU.</span><span>© FOUND FOOTAGE / 1993</span></div></footer>
-  <script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+    import { getDatabase, limitToLast, onValue, orderByChild, push, query, ref } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
+
     const menuToggle = document.querySelector('#menu-toggle');
     const nav = document.querySelector('#site-nav');
     menuToggle.addEventListener('click', () => {
@@ -365,6 +411,196 @@
       clock.textContent = `${String(h % 12 || 12).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} ${h >= 12 ? 'PM' : 'AM'}`;
     }
     setInterval(updateClock, 1000);
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyBo3R84KrKIJA4ae4xPHjUk60VCC0PEUOk',
+      authDomain: 'taipinguchan.firebaseapp.com',
+      databaseURL: 'https://taipinguchan-default-rtdb.asia-southeast1.firebasedatabase.app',
+      projectId: 'taipinguchan',
+      storageBucket: 'taipinguchan.firebasestorage.app',
+      messagingSenderId: '181127289968',
+      appId: '1:181127289968:web:03fcebc36e39137b3068b5'
+    };
+
+    const updatesGrid = document.querySelector('#updates-grid');
+    const databaseStatus = document.querySelector('#database-status');
+    const newsDialog = document.querySelector('#news-dialog');
+    const adminDialog = document.querySelector('#admin-dialog');
+    const fallbackNews = {
+      title: 'オンライン対戦',
+      summary: '友だちと、出口を奪い合え。最後に戻れるのは、ひとりだけ。',
+      details: '黄色い蛍光灯の下、友だちと出口を探せ。\n\n進むほどに道は歪み、相手の足音も、そこにいるものの気配も近づいてくる。\n\n最後に戻れるのは、ひとりだけ。',
+      updatedAt: Date.parse('2026-12-08T00:00:00+09:00')
+    };
+
+    function formatNewsDate(value) {
+      const date = new Date(Number(value) || Date.now());
+      return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+    }
+
+    function setDatabaseStatus(state, message) {
+      databaseStatus.dataset.state = state;
+      databaseStatus.textContent = message;
+    }
+
+    function openNews(item) {
+      document.querySelector('#news-detail-title').textContent = item.title || 'オンライン対戦';
+      document.querySelector('#news-detail-date').textContent = formatNewsDate(item.updatedAt);
+      document.querySelector('#news-detail-copy').textContent = item.details || item.summary || '';
+      newsDialog.showModal();
+    }
+
+    function renderNews(items) {
+      const visibleItems = items.length ? items : [fallbackNews];
+      updatesGrid.replaceChildren();
+      visibleItems.forEach((item, index) => {
+        const card = document.createElement('article');
+        card.className = 'update-card';
+
+        const meta = document.createElement('div');
+        meta.className = 'update-meta';
+        const date = document.createElement('time');
+        date.dateTime = new Date(Number(item.updatedAt) || Date.now()).toISOString();
+        date.textContent = formatNewsDate(item.updatedAt);
+        const category = document.createElement('span');
+        category.textContent = 'ONLINE BATTLE';
+        meta.append(date, category);
+
+        const title = document.createElement('button');
+        title.type = 'button';
+        title.className = 'update-title';
+        title.textContent = item.title || 'オンライン対戦';
+        title.setAttribute('aria-haspopup', 'dialog');
+        title.addEventListener('click', () => openNews(item));
+
+        const summary = document.createElement('p');
+        summary.textContent = item.summary || item.details || '';
+        const foot = document.createElement('div');
+        foot.className = 'update-foot';
+        foot.textContent = `ONLINE TRANSMISSION / ${String(index + 1).padStart(3, '0')}`;
+        card.append(meta, title, summary, foot);
+        updatesGrid.append(card);
+      });
+    }
+
+    renderNews([fallbackNews]);
+
+    document.querySelectorAll('[data-close-dialog]').forEach(button => {
+      button.addEventListener('click', () => button.closest('dialog').close());
+    });
+    [newsDialog, adminDialog].forEach(dialog => {
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+
+    const adminHotspot = document.querySelector('#admin-hotspot');
+    const adminLoginView = document.querySelector('#admin-login-view');
+    const adminEditorView = document.querySelector('#admin-editor-view');
+    const adminPassword = document.querySelector('#admin-password');
+    const adminLoginError = document.querySelector('#admin-login-error');
+    const newsEditorForm = document.querySelector('#news-editor-form');
+    const newsSaveStatus = document.querySelector('#news-save-status');
+    const newsSaveButton = document.querySelector('#news-save-button');
+    let adminClickCount = 0;
+    let adminClickTimer;
+    let adminUnlocked = false;
+    let latestNewsRef;
+
+    adminHotspot.addEventListener('click', () => {
+      adminClickCount += 1;
+      clearTimeout(adminClickTimer);
+      adminClickTimer = setTimeout(() => { adminClickCount = 0; }, 2200);
+      if (adminClickCount >= 5) {
+        adminClickCount = 0;
+        adminLoginError.textContent = '';
+        adminPassword.value = '';
+        adminLoginView.hidden = false;
+        adminEditorView.hidden = true;
+        adminDialog.showModal();
+        requestAnimationFrame(() => adminPassword.focus());
+      }
+    });
+
+    document.querySelector('#admin-login-form').addEventListener('submit', event => {
+      event.preventDefault();
+      // This passcode only hides the editor UI; it is not a secure server-side authorization check.
+      if (adminPassword.value !== 'mango1102') {
+        adminLoginError.textContent = 'パスコードが一致しません。';
+        adminPassword.select();
+        return;
+      }
+      adminUnlocked = true;
+      adminLoginError.textContent = '';
+      adminLoginView.hidden = true;
+      adminEditorView.hidden = false;
+      newsSaveStatus.textContent = '';
+      requestAnimationFrame(() => document.querySelector('#news-title').focus());
+    });
+
+    adminDialog.addEventListener('close', () => {
+      adminUnlocked = false;
+      adminLoginView.hidden = false;
+      adminEditorView.hidden = true;
+      adminPassword.value = '';
+      adminLoginError.textContent = '';
+      newsSaveStatus.textContent = '';
+      newsEditorForm.reset();
+    });
+
+    try {
+      const firebaseApp = initializeApp(firebaseConfig);
+      const database = getDatabase(firebaseApp);
+      latestNewsRef = ref(database, 'latestNews/onlineBattle');
+      const recentNews = query(latestNewsRef, orderByChild('updatedAt'), limitToLast(20));
+      onValue(recentNews, snapshot => {
+        const stored = snapshot.val() || {};
+        const items = Object.entries(stored)
+          .map(([key, value]) => ({ key, ...value }))
+          .filter(item => typeof item.title === 'string' && typeof item.details === 'string')
+          .sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0));
+        renderNews(items);
+        setDatabaseStatus('online', items.length ? 'REMOTE ARCHIVE / LIVE' : 'REMOTE ARCHIVE / READY');
+      }, error => {
+        console.error('Realtime Database read failed:', error);
+        setDatabaseStatus('error', 'REMOTE ARCHIVE / ACCESS DENIED');
+      });
+    } catch (error) {
+      console.error('Firebase initialization failed:', error);
+      setDatabaseStatus('error', 'REMOTE ARCHIVE / UNAVAILABLE');
+    }
+
+    newsEditorForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!adminUnlocked) return;
+      if (!latestNewsRef) {
+        newsSaveStatus.textContent = 'Firebaseに接続できません。ページをHTTPSで開いてください。';
+        return;
+      }
+      const title = document.querySelector('#news-title').value.trim();
+      const details = document.querySelector('#news-body').value.trim();
+      if (!title || !details) return;
+
+      newsSaveButton.disabled = true;
+      newsSaveStatus.textContent = '記録を送信中…';
+      try {
+        await push(latestNewsRef, {
+          category: 'ONLINE BATTLE',
+          title,
+          summary: details.length > 110 ? `${details.slice(0, 109)}…` : details,
+          details,
+          updatedAt: Date.now()
+        });
+        newsSaveStatus.textContent = '保存しました。最新情報に反映されました。';
+        document.querySelector('#news-title').value = 'オンライン対戦';
+        document.querySelector('#news-body').value = '';
+      } catch (error) {
+        console.error('Realtime Database write failed:', error);
+        newsSaveStatus.textContent = '保存できません。FirebaseのRealtime Databaseルールを確認してください。';
+      } finally {
+        newsSaveButton.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>
