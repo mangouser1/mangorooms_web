@@ -265,7 +265,7 @@
           <p class="hero-jp">友だちと、出口を奪い合え。</p>
           <p class="hero-note">オンライン対戦 — 終わらない迷路で生き残れ。<br>最後に戻れるのは、ひとりだけ。</p>
           <div class="hero-actions">
-            <a class="button button--primary" href="https://mangouser1.github.io/-/" target="_blank" rel="noopener noreferrer"><span class="button-arrow">▶</span> ゲームをプレイ</a>
+            <a class="button button--primary" href="https://mangouser1.github.io/mangorooms_game/" target="_blank" rel="noopener noreferrer"><span class="button-arrow">▶</span> ゲームをプレイ</a>
             <a class="button" href="#archive">記録映像を見る <span class="button-arrow">↘</span></a>
           </div>
         </div>
@@ -371,9 +371,11 @@
               <form class="dialog-form" id="news-editor-form">
                 <label for="news-title">見出し<input id="news-title" maxlength="60" value="オンライン対戦" required></label>
                 <label for="news-body">詳細<textarea id="news-body" maxlength="1200" placeholder="オンライン対戦についての最新情報を入力" required></textarea></label>
+                <label for="firebase-admin-email">FIREBASE ADMIN EMAIL<input id="firebase-admin-email" type="email" autocomplete="username" required></label>
+                <label for="firebase-admin-password">FIREBASE AUTH PASSWORD<input id="firebase-admin-password" type="password" autocomplete="current-password" required></label>
                 <p class="dialog-error" id="news-save-status" aria-live="polite"></p>
                 <button class="dialog-submit" id="news-save-button" type="submit">最新情報を保存</button>
-                <p class="dialog-note">保存先: Firebase Realtime Database / onlineBattle</p>
+                <p class="dialog-note">保存先: Firebase Realtime Database / onlineBattle<br>管理者のFirebase Authアカウントで保存します。</p>
               </form>
             </div>
           </div>
@@ -388,6 +390,7 @@
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
     import { getDatabase, limitToLast, onValue, orderByChild, push, query, ref } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
+    import { getAuth, inMemoryPersistence, setPersistence, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 
     const menuToggle = document.querySelector('#menu-toggle');
     const nav = document.querySelector('#site-nav');
@@ -506,6 +509,8 @@
     let adminClickTimer;
     let adminUnlocked = false;
     let latestNewsRef;
+    let firebaseAuth;
+    let authPersistenceReady = Promise.resolve();
 
     adminHotspot.addEventListener('click', () => {
       adminClickCount += 1;
@@ -546,11 +551,15 @@
       adminLoginError.textContent = '';
       newsSaveStatus.textContent = '';
       newsEditorForm.reset();
+      document.querySelector('#firebase-admin-password').value = '';
+      if (firebaseAuth?.currentUser) signOut(firebaseAuth).catch(error => console.warn('Firebase sign-out failed:', error));
     });
 
     try {
       const firebaseApp = initializeApp(firebaseConfig);
       const database = getDatabase(firebaseApp);
+      firebaseAuth = getAuth(firebaseApp);
+      authPersistenceReady = setPersistence(firebaseAuth, inMemoryPersistence);
       latestNewsRef = ref(database, 'latestNews/onlineBattle');
       const recentNews = query(latestNewsRef, orderByChild('updatedAt'), limitToLast(20));
       onValue(recentNews, snapshot => {
@@ -579,11 +588,19 @@
       }
       const title = document.querySelector('#news-title').value.trim();
       const details = document.querySelector('#news-body').value.trim();
+      const email = document.querySelector('#firebase-admin-email').value.trim();
+      const authPassword = document.querySelector('#firebase-admin-password').value;
       if (!title || !details) return;
 
       newsSaveButton.disabled = true;
       newsSaveStatus.textContent = '記録を送信中…';
       try {
+        if (!firebaseAuth) throw new Error('Firebase Authentication is unavailable.');
+        await authPersistenceReady;
+        if (firebaseAuth.currentUser?.email !== email) {
+          if (firebaseAuth.currentUser) await signOut(firebaseAuth);
+          await signInWithEmailAndPassword(firebaseAuth, email, authPassword);
+        }
         await push(latestNewsRef, {
           category: 'ONLINE BATTLE',
           title,
@@ -596,7 +613,9 @@
         document.querySelector('#news-body').value = '';
       } catch (error) {
         console.error('Realtime Database write failed:', error);
-        newsSaveStatus.textContent = '保存できません。FirebaseのRealtime Databaseルールを確認してください。';
+        newsSaveStatus.textContent = error?.code?.startsWith('auth/')
+          ? 'Firebase Authのメール・パスワード、またはEmail/Password設定を確認してください。'
+          : '保存できません。Realtime Databaseルールの管理者UIDを確認してください。';
       } finally {
         newsSaveButton.disabled = false;
       }
