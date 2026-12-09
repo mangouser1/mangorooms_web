@@ -339,11 +339,11 @@
           <p class="section-intro">テープに残された映像を再生する。<br>音量に注意して、再生してください。</p>
         </div>
         <figure class="trailer-player reveal">
-          <video controls playsinline preload="metadata" poster="assets/level-zero-entity.png" aria-label="バックルーム予告編">
-            <source src="assets/backrooms-trailer.mp4" type="video/mp4">
+          <video id="trailer-video-player" controls playsinline preload="metadata" poster="assets/level-zero-entity.png" aria-label="バックルーム記録映像">
+            <source id="trailer-video-source" src="assets/backrooms-trailer.mp4" type="video/mp4">
             お使いのブラウザーは動画の再生に対応していません。
           </video>
-          <figcaption class="trailer-meta"><span>FILE: BACKROOM_TRAILER.MP4</span><span>● LOCAL TRANSMISSION</span></figcaption>
+          <figcaption class="trailer-meta"><span id="trailer-video-filename">FILE: BACKROOM_TRAILER.MP4</span><span>● <span id="trailer-video-origin">LOCAL TRANSMISSION</span></span></figcaption>
         </figure>
       </div>
     </section>
@@ -415,6 +415,16 @@
                 <p class="dialog-error" id="archive-save-status" aria-live="polite"></p>
                 <button class="dialog-submit" id="archive-save-button" type="button">画像3枚の設定を保存</button>
                 <p class="admin-help">画像ファイルは最大5MB。保存時に長辺1200px以内のWebPへ圧縮します。GIFは先頭フレームの静止画になります。</p>
+              </section>
+              <section class="admin-section" aria-labelledby="trailer-admin-title">
+                <p class="dialog-kicker">03 / FINAL TRANSMISSION</p>
+                <h3 id="trailer-admin-title">最後の記録映像を管理</h3>
+                <p class="admin-section-intro">ページ中央の大きな動画プレイヤーに表示する動画を変更できます。動画本体はFirebase Realtime Databaseへ直接保存します（Storage不使用）。</p>
+                <label for="trailer-video-file">動画ファイル（MP4 / WebM・最大7MB）<input id="trailer-video-file" type="file" accept="video/mp4,video/webm"></label>
+                <video id="trailer-video-admin-preview" class="image-preview" controls playsinline preload="metadata" hidden></video>
+                <p class="dialog-error" id="trailer-video-save-status" aria-live="polite"></p>
+                <button class="dialog-submit" id="trailer-video-save-button" type="button">最後の記録映像を保存</button>
+                <p class="admin-help">動画はBase64形式でRealtime Databaseに直接保存します。7MB以下のMP4 / WebMを選択してください。</p>
               </section>
             </div>
           </div>
@@ -625,6 +635,7 @@
     let adminUnlocked = false;
     let latestNewsRef;
     let archiveImagesRef;
+    let trailerVideoRef;
     let database;
     let firebaseAuth;
     let authPersistenceReady = Promise.resolve();
@@ -668,7 +679,7 @@
       adminLoginError.textContent = '';
       newsSaveStatus.textContent = '';
       newsEditorForm.reset();
-      pendingNewsImage = ''; pendingNewsVideo = ''; editingNewsKey = null; newsImagePreview.removeAttribute('src'); newsImagePreview.hidden = true; newsVideoPreview?.pause(); newsVideoPreview?.removeAttribute('src'); if (newsVideoPreview) { newsVideoPreview.load(); newsVideoPreview.hidden = true; }
+      pendingNewsImage = ''; pendingNewsVideo = ''; editingNewsKey = null; pendingTrailerVideo = ''; trailerVideoInput.value = ''; trailerVideoPreview?.pause(); trailerVideoPreview?.removeAttribute('src'); if (trailerVideoPreview) { trailerVideoPreview.load(); trailerVideoPreview.hidden = true; } newsImagePreview.removeAttribute('src'); newsImagePreview.hidden = true; newsVideoPreview?.pause(); newsVideoPreview?.removeAttribute('src'); if (newsVideoPreview) { newsVideoPreview.load(); newsVideoPreview.hidden = true; }
       document.querySelectorAll('.archive-admin-item [data-field="file"]').forEach(input => { input.value = ''; });
       document.querySelector('#firebase-admin-password').value = '';
       if (firebaseAuth?.currentUser) signOut(firebaseAuth).catch(error => console.warn('Firebase sign-out failed:', error));
@@ -681,6 +692,30 @@
       authPersistenceReady = setPersistence(firebaseAuth, inMemoryPersistence);
       latestNewsRef = ref(database, 'latestNews/onlineBattle');
       archiveImagesRef = ref(database, 'latestNews/archiveImages');
+      trailerVideoRef = ref(database, 'latestNews/trailerVideo');
+      onValue(trailerVideoRef, snapshot => {
+        const saved = snapshot.val() || {};
+        const player = document.querySelector('#trailer-video-player');
+        const source = document.querySelector('#trailer-video-source');
+        const filename = document.querySelector('#trailer-video-filename');
+        const origin = document.querySelector('#trailer-video-origin');
+        if (typeof saved.videoData === 'string' && saved.videoData.startsWith('data:video/')) {
+          player.pause();
+          player.removeAttribute('src');
+          source.src = saved.videoData;
+          source.type = saved.mimeType || (saved.videoData.startsWith('data:video/webm') ? 'video/webm' : 'video/mp4');
+          player.load();
+          filename.textContent = `FILE: ${saved.fileName || 'CUSTOM_TRAILER'}`;
+          origin.textContent = 'REMOTE TRANSMISSION';
+        } else {
+          player.pause();
+          source.src = 'assets/backrooms-trailer.mp4';
+          source.type = 'video/mp4';
+          player.load();
+          filename.textContent = 'FILE: BACKROOM_TRAILER.MP4';
+          origin.textContent = 'LOCAL TRANSMISSION';
+        }
+      }, error => console.error('Trailer video read failed:', error));
       onValue(archiveImagesRef, snapshot => {
         const saved = snapshot.val() || {};
         renderArchive(saved);
@@ -831,6 +866,58 @@
       } finally {
         newsSaveButton.disabled = false;
       }
+    });
+
+    const trailerVideoInput = document.querySelector('#trailer-video-file');
+    const trailerVideoPreview = document.querySelector('#trailer-video-admin-preview');
+    const trailerVideoSaveButton = document.querySelector('#trailer-video-save-button');
+    const trailerVideoSaveStatus = document.querySelector('#trailer-video-save-status');
+    let pendingTrailerVideo = '';
+    trailerVideoInput.addEventListener('change', async () => {
+      pendingTrailerVideo = '';
+      const file = trailerVideoInput.files?.[0];
+      if (!file) { trailerVideoPreview.pause(); trailerVideoPreview.removeAttribute('src'); trailerVideoPreview.load(); trailerVideoPreview.hidden = true; return; }
+      try {
+        pendingTrailerVideo = await readVideoFile(file);
+        trailerVideoPreview.src = pendingTrailerVideo;
+        trailerVideoPreview.hidden = false;
+        trailerVideoSaveStatus.textContent = `${file.name} を選択しました。保存すると公開ページに反映されます。`;
+      } catch (error) {
+        trailerVideoSaveStatus.textContent = error.message;
+        trailerVideoInput.value = '';
+        trailerVideoPreview.hidden = true;
+      }
+    });
+    trailerVideoSaveButton.addEventListener('click', async () => {
+      if (!adminUnlocked || !trailerVideoRef) return;
+      const file = trailerVideoInput.files?.[0];
+      if (!file || !pendingTrailerVideo) { trailerVideoSaveStatus.textContent = '先にMP4またはWebM動画を選択してください。'; return; }
+      const email = document.querySelector('#firebase-admin-email').value.trim();
+      const authPassword = document.querySelector('#firebase-admin-password').value;
+      if (!email || !authPassword) { trailerVideoSaveStatus.textContent = 'Firebase Admin EmailとPasswordを入力してください。'; return; }
+      trailerVideoSaveButton.disabled = true;
+      trailerVideoSaveStatus.textContent = '動画をRealtime Databaseへ保存中…';
+      try {
+        if (!firebaseAuth) throw new Error('Firebase Authentication is unavailable.');
+        await authPersistenceReady;
+        if (firebaseAuth.currentUser?.email !== email) {
+          if (firebaseAuth.currentUser) await signOut(firebaseAuth);
+          await signInWithEmailAndPassword(firebaseAuth, email, authPassword);
+        }
+        await set(trailerVideoRef, {
+          videoData: pendingTrailerVideo,
+          fileName: file.name.slice(0, 120),
+          mimeType: file.type,
+          updatedAt: Date.now()
+        });
+        trailerVideoSaveStatus.textContent = '保存しました。公開ページの「最後の記録映像」に反映されました。';
+        trailerVideoInput.value = '';
+        pendingTrailerVideo = '';
+        trailerVideoPreview.pause(); trailerVideoPreview.removeAttribute('src'); trailerVideoPreview.load(); trailerVideoPreview.hidden = true;
+      } catch (error) {
+        console.error('Trailer video save failed:', error);
+        trailerVideoSaveStatus.textContent = error?.code?.startsWith('auth/') ? 'Firebase Authのメール・パスワードを確認してください。' : (error.message || '保存できません。Realtime Databaseルールを確認してください。');
+      } finally { trailerVideoSaveButton.disabled = false; }
     });
 
     const archiveSaveButton = document.querySelector('#archive-save-button');
