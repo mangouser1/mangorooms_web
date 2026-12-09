@@ -98,7 +98,7 @@
     .button--primary { background: rgba(230,216,95,.13); }
     .button-arrow { font-size: 15px; }
     .hero-frame { position: relative; border: 1px solid rgba(230,216,95,.48); padding: 8px; background: rgba(5,6,4,.68); box-shadow: 0 22px 70px rgba(0,0,0,.55); }
-    .hero-frame img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: 50% 50%; filter: sepia(.18) saturate(.82) brightness(.7) contrast(1.12); }
+    .hero-frame img, .hero-frame video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:50% 50%; filter:sepia(.18) saturate(.82) brightness(.7) contrast(1.12); background:#050604; }
     .hero-frame::after { content: ""; position: absolute; inset: 8px; pointer-events: none; background: linear-gradient(180deg, rgba(6,7,4,.02), rgba(6,7,4,.25)); mix-blend-mode: multiply; }
     .frame-label { position: absolute; z-index: 1; display: flex; justify-content: space-between; left: 22px; right: 22px; top: 20px; font-size: 9px; letter-spacing: .18em; text-shadow: 0 1px 5px #000; }
     .frame-label span:first-child { color: #ff6558; }
@@ -292,7 +292,9 @@
         </div>
         <figure class="hero-frame reveal">
           <div class="frame-label"><span>● REC</span><span>CAM 01 / LEVEL 00</span></div>
-          <img src="assets/level-zero-entity.png" alt="黄色い壁の通路に立つ、ノイズの中の人影">
+          <video id="hero-video-player" autoplay muted loop playsinline preload="metadata" poster="assets/level-zero-entity.png" aria-label="最後の記録映像と同じ映像">
+            <source id="hero-video-source" src="assets/backrooms-trailer.mp4" type="video/mp4">
+          </video>
           <span class="crosshair" aria-hidden="true"></span>
           <figcaption class="frame-bottom"><span>SEP 14 1993 &nbsp; 03:12:14 AM</span><span>ROOM PJD1K</span></figcaption>
         </figure>
@@ -697,21 +699,28 @@
         const saved = snapshot.val() || {};
         const player = document.querySelector('#trailer-video-player');
         const source = document.querySelector('#trailer-video-source');
+        const heroPlayer = document.querySelector('#hero-video-player');
+        const heroSource = document.querySelector('#hero-video-source');
         const filename = document.querySelector('#trailer-video-filename');
         const origin = document.querySelector('#trailer-video-origin');
-        if (typeof saved.videoData === 'string' && saved.videoData.startsWith('data:video/')) {
-          player.pause();
-          player.removeAttribute('src');
-          source.src = saved.videoData;
-          source.type = saved.mimeType || (saved.videoData.startsWith('data:video/webm') ? 'video/webm' : 'video/mp4');
-          player.load();
+        const videoUrl = (typeof saved.videoData === 'string' && saved.videoData.startsWith('data:video/'))
+          ? saved.videoData : 'assets/backrooms-trailer.mp4';
+        const videoType = saved.mimeType || (videoUrl.startsWith('data:video/webm') ? 'video/webm' : 'video/mp4');
+        // Both the hero preview and the large trailer player always use the exact same source.
+        for (const [video, videoSource] of [[player, source], [heroPlayer, heroSource]]) {
+          if (!video || !videoSource) continue;
+          const wasPlaying = video === heroPlayer;
+          video.pause();
+          video.removeAttribute('src');
+          videoSource.src = videoUrl;
+          videoSource.type = videoType;
+          video.load();
+          if (wasPlaying) video.play().catch(() => {});
+        }
+        if (videoUrl.startsWith('data:video/')) {
           filename.textContent = `FILE: ${saved.fileName || 'CUSTOM_TRAILER'}`;
           origin.textContent = 'REMOTE TRANSMISSION';
         } else {
-          player.pause();
-          source.src = 'assets/backrooms-trailer.mp4';
-          source.type = 'video/mp4';
-          player.load();
           filename.textContent = 'FILE: BACKROOM_TRAILER.MP4';
           origin.textContent = 'LOCAL TRANSMISSION';
         }
