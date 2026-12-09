@@ -747,7 +747,8 @@
           if (section.id !== 'board-screen') section.hidden = show;
         });
         boardScreen.hidden = !show;
-        document.querySelector('.site-footer').hidden = show;
+        const siteFooter = document.querySelector('.site-footer');
+        if (siteFooter) siteFooter.hidden = show;
         if (show) { window.scrollTo({top:0,behavior:'instant'}); startBoardListener(); }
         else window.scrollTo({top:0,behavior:'instant'});
       }
@@ -835,11 +836,11 @@
           if (wasPlaying) video.play().catch(() => {});
         }
         if (videoUrl.startsWith('data:video/')) {
-          filename.textContent = `FILE: ${saved.fileName || 'CUSTOM_TRAILER'}`;
-          origin.textContent = 'REMOTE TRANSMISSION';
+          if (filename) filename.textContent = `FILE: ${saved.fileName || 'CUSTOM_TRAILER'}`;
+          if (origin) origin.textContent = 'REMOTE TRANSMISSION';
         } else {
-          filename.textContent = 'FILE: BACKROOM_TRAILER.MP4';
-          origin.textContent = 'LOCAL TRANSMISSION';
+          if (filename) filename.textContent = 'FILE: BACKROOM_TRAILER.MP4';
+          if (origin) origin.textContent = 'LOCAL TRANSMISSION';
         }
       }, error => console.error('Trailer video read failed:', error));
       onValue(archiveImagesRef, snapshot => {
