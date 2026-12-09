@@ -196,6 +196,13 @@
     .image-preview { max-width: 100%; max-height: 180px; margin-top: 8px; object-fit: contain; background: #050604; }
     .news-image { width: 100%; max-height: 320px; margin: 18px 0; object-fit: contain; background: #050604; border: 1px solid var(--line); }
     .update-image { width: 100%; max-height: 230px; margin-top: 16px; object-fit: cover; border: 1px solid var(--line); }
+    .news-video, .update-video { display: block; width: 100%; max-height: 360px; margin: 18px 0; background: #050604; border: 1px solid var(--line); }
+    .update-video { max-height: 240px; margin-top: 16px; }
+    .admin-news-list { display: grid; gap: 8px; margin: 14px 0 20px; }
+    .admin-news-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px; border: 1px solid var(--line); background: rgba(0,0,0,.22); }
+    .admin-news-row span { min-width: 0; overflow-wrap: anywhere; color: var(--paper); font-size: 9px; }
+    .admin-news-row button { flex: 0 0 auto; padding: 8px 12px; border: 1px solid var(--line); color: var(--yellow); background: transparent; font: 9px var(--mono); cursor: pointer; }
+    .admin-mode { color: var(--acid); font-size: 9px; }
     .admin-help { color: var(--muted); font-size: 8px; line-height: 1.8; }
 
     .site-footer { border-top: 1px solid var(--line); padding: 27px 0 38px; color: #74715d; font-size: 8px; letter-spacing: .16em; }
@@ -356,6 +363,7 @@
             <h2 id="news-detail-title">オンライン対戦</h2>
             <time class="dialog-time" id="news-detail-date"></time>
             <img class="news-image" id="news-detail-image" alt="投稿画像" hidden>
+            <video class="news-video" id="news-detail-video" controls playsinline preload="metadata" hidden></video>
             <p class="dialog-copy" id="news-detail-copy"></p>
           </div>
         </dialog>
@@ -379,12 +387,22 @@
                 <label for="news-body">詳細<textarea id="news-body" maxlength="1200" placeholder="オンライン対戦についての最新情報を入力" required></textarea></label>
                 <label for="news-image-file">画像（任意・Realtime Databaseに直接保存）<input id="news-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
                 <img id="news-image-preview" class="image-preview" alt="投稿画像プレビュー" hidden>
+                <label for="news-video-file">動画（任意・MP4 / WebM・最大7MB）<input id="news-video-file" type="file" accept="video/mp4,video/webm"></label>
+                <video id="news-video-preview" class="image-preview" controls playsinline hidden></video>
+                <p class="admin-mode" id="news-editor-mode">新規投稿モード</p>
                 <label for="firebase-admin-email">FIREBASE ADMIN EMAIL<input id="firebase-admin-email" type="email" autocomplete="username" required></label>
                 <label for="firebase-admin-password">FIREBASE AUTH PASSWORD<input id="firebase-admin-password" type="password" autocomplete="current-password" required></label>
                 <p class="dialog-error" id="news-save-status" aria-live="polite"></p>
                 <button class="dialog-submit" id="news-save-button" type="submit">最新情報を保存</button>
-                <p class="dialog-note">保存先: Firebase Realtime Database / onlineBattle<br>画像もBase64形式でRealtime Databaseに直接保存します。Storageは使用しません。</p>
+                <button class="dialog-submit" id="news-cancel-edit" type="button" hidden>編集をキャンセルして新規投稿へ</button>
+                <p class="dialog-note">保存先: Firebase Realtime Database / onlineBattle<br>画像・動画はBase64形式でRealtime Databaseに直接保存します。Storageは使用しません。</p>
               </form>
+              <section class="admin-section" aria-labelledby="news-manage-title">
+                <p class="dialog-kicker">EXISTING TRANSMISSIONS</p>
+                <h3 id="news-manage-title">既存の投稿を編集</h3>
+                <p class="admin-section-intro">編集したい投稿の「編集」を押すと、上のフォームに内容が読み込まれます。</p>
+                <div class="admin-news-list" id="admin-news-list"><p class="dialog-note">投稿を読み込み中…</p></div>
+              </section>
               <section class="admin-section" aria-labelledby="archive-admin-title">
                 <p class="dialog-kicker">FOUND FOOTAGE / IMAGE ARCHIVE</p>
                 <h3 id="archive-admin-title">失われた映像を管理</h3>
@@ -473,6 +491,9 @@
       const detailImage = document.querySelector('#news-detail-image');
       if (typeof item.imageData === 'string' && item.imageData.startsWith('data:image/')) { detailImage.src = item.imageData; detailImage.hidden = false; }
       else { detailImage.removeAttribute('src'); detailImage.hidden = true; }
+      const detailVideo = document.querySelector('#news-detail-video');
+      if (typeof item.videoData === 'string' && item.videoData.startsWith('data:video/')) { detailVideo.src = item.videoData; detailVideo.hidden = false; }
+      else { detailVideo.pause(); detailVideo.removeAttribute('src'); detailVideo.load(); detailVideo.hidden = true; }
       newsDialog.showModal();
     }
 
@@ -507,6 +528,9 @@
         card.append(meta, title, summary);
         if (typeof item.imageData === 'string' && item.imageData.startsWith('data:image/')) {
           const image = document.createElement('img'); image.className = 'update-image'; image.src = item.imageData; image.alt = '最新情報の添付画像'; card.append(image);
+        }
+        if (typeof item.videoData === 'string' && item.videoData.startsWith('data:video/')) {
+          const video = document.createElement('video'); video.className = 'update-video'; video.src = item.videoData; video.controls = true; video.playsInline = true; video.preload = 'metadata'; card.append(video);
         }
         card.append(foot);
         updatesGrid.append(card);
@@ -562,6 +586,17 @@
           };
           img.src = reader.result;
         };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readVideoFile(file, maxBytes = 7 * 1024 * 1024) {
+      return new Promise((resolve, reject) => {
+        if (!file || !['video/mp4', 'video/webm'].includes(file.type)) return reject(new Error('MP4またはWebM動画を選択してください。'));
+        if (file.size > maxBytes) return reject(new Error('動画は7MB以下にしてください。Realtime Databaseの容量制限があります。'));
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('動画を読み込めませんでした。'));
+        reader.onload = () => resolve(String(reader.result));
         reader.readAsDataURL(file);
       });
     }
@@ -633,7 +668,7 @@
       adminLoginError.textContent = '';
       newsSaveStatus.textContent = '';
       newsEditorForm.reset();
-      pendingNewsImage = ''; newsImagePreview.removeAttribute('src'); newsImagePreview.hidden = true;
+      pendingNewsImage = ''; pendingNewsVideo = ''; editingNewsKey = null; newsImagePreview.removeAttribute('src'); newsImagePreview.hidden = true; newsVideoPreview?.pause(); newsVideoPreview?.removeAttribute('src'); if (newsVideoPreview) { newsVideoPreview.load(); newsVideoPreview.hidden = true; }
       document.querySelectorAll('.archive-admin-item [data-field="file"]').forEach(input => { input.value = ''; });
       document.querySelector('#firebase-admin-password').value = '';
       if (firebaseAuth?.currentUser) signOut(firebaseAuth).catch(error => console.warn('Firebase sign-out failed:', error));
@@ -662,7 +697,7 @@
           }
         });
       }, error => console.error('Archive image read failed:', error));
-      const recentNews = query(latestNewsRef, orderByChild('updatedAt'), limitToLast(20));
+      const recentNews = query(latestNewsRef, orderByChild('updatedAt'));
       onValue(recentNews, snapshot => {
         const stored = snapshot.val() || {};
         const items = Object.entries(stored)
@@ -670,6 +705,7 @@
           .filter(item => typeof item.title === 'string' && typeof item.details === 'string')
           .sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0));
         renderNews(items);
+        renderAdminNewsList(items);
         setDatabaseStatus('online', items.length ? 'REMOTE ARCHIVE / LIVE' : 'REMOTE ARCHIVE / READY');
       }, error => {
         console.error('Realtime Database read failed:', error);
@@ -683,12 +719,72 @@
     const newsImageInput = document.querySelector('#news-image-file');
     const newsImagePreview = document.querySelector('#news-image-preview');
     let pendingNewsImage = '';
+    let pendingNewsVideo = '';
+    let editingNewsKey = null;
+    let cachedNewsItems = [];
+    const newsVideoInput = document.querySelector('#news-video-file');
+    const newsVideoPreview = document.querySelector('#news-video-preview');
+    const newsEditorMode = document.querySelector('#news-editor-mode');
+    const newsCancelEdit = document.querySelector('#news-cancel-edit');
+    const adminNewsList = document.querySelector('#admin-news-list');
+
+    function resetNewsEditor() {
+      editingNewsKey = null;
+      document.querySelector('#news-title').value = 'オンライン対戦';
+      document.querySelector('#news-body').value = '';
+      newsImageInput.value = ''; newsVideoInput.value = ''; 
+      pendingNewsImage = ''; pendingNewsVideo = '';
+      newsImagePreview.removeAttribute('src'); newsImagePreview.hidden = true;
+      newsVideoPreview.pause(); newsVideoPreview.removeAttribute('src'); newsVideoPreview.load(); newsVideoPreview.hidden = true;
+      newsEditorMode.textContent = '新規投稿モード';
+      newsSaveButton.textContent = '最新情報を保存';
+      newsCancelEdit.hidden = true;
+    }
+
+    function renderAdminNewsList(items) {
+      cachedNewsItems = items;
+      adminNewsList.replaceChildren();
+      if (!items.length) { const empty = document.createElement('p'); empty.className = 'dialog-note'; empty.textContent = '編集できる投稿はまだありません。'; adminNewsList.append(empty); return; }
+      items.forEach(item => {
+        const row = document.createElement('div'); row.className = 'admin-news-row';
+        const label = document.createElement('span'); label.textContent = `${formatNewsDate(item.updatedAt)} / ${item.title || '無題'}`;
+        const button = document.createElement('button'); button.type = 'button'; button.textContent = '編集';
+        button.addEventListener('click', () => {
+          editingNewsKey = item.key;
+          document.querySelector('#news-title').value = item.title || '';
+          document.querySelector('#news-body').value = item.details || item.summary || '';
+          pendingNewsImage = item.imageData || '';
+          if (pendingNewsImage) { newsImagePreview.src = pendingNewsImage; newsImagePreview.hidden = false; } else { newsImagePreview.removeAttribute('src'); newsImagePreview.hidden = true; }
+          pendingNewsVideo = item.videoData || '';
+          if (pendingNewsVideo) { newsVideoPreview.src = pendingNewsVideo; newsVideoPreview.hidden = false; } else { newsVideoPreview.removeAttribute('src'); newsVideoPreview.load(); newsVideoPreview.hidden = true; }
+          newsImageInput.value = ''; newsVideoInput.value = '';
+          newsEditorMode.textContent = `編集モード / ${item.key}`;
+          newsSaveButton.textContent = '変更を上書き保存';
+          newsCancelEdit.hidden = false;
+          newsSaveStatus.textContent = '投稿を編集しています。保存すると既存の投稿が更新されます。';
+          document.querySelector('#news-title').focus();
+        });
+        row.append(label, button); adminNewsList.append(row);
+      });
+    }
+
+    newsCancelEdit.addEventListener('click', () => { resetNewsEditor(); newsSaveStatus.textContent = '新規投稿モードに戻りました。'; });
+
+    newsEditorForm.addEventListener('reset', () => { /* reset is handled explicitly after the dialog closes or cancel is pressed */ });
+
     newsImageInput.addEventListener('change', async () => {
       pendingNewsImage = '';
       const file = newsImageInput.files?.[0];
       if (!file) { newsImagePreview.hidden = true; return; }
       try { pendingNewsImage = await compressImageFile(file); newsImagePreview.src = pendingNewsImage; newsImagePreview.hidden = false; }
       catch (error) { newsSaveStatus.textContent = error.message; newsImageInput.value = ''; newsImagePreview.hidden = true; }
+    });
+    newsVideoInput.addEventListener('change', async () => {
+      pendingNewsVideo = '';
+      const file = newsVideoInput.files?.[0];
+      if (!file) { newsVideoPreview.hidden = true; return; }
+      try { pendingNewsVideo = await readVideoFile(file); newsVideoPreview.src = pendingNewsVideo; newsVideoPreview.hidden = false; }
+      catch (error) { newsSaveStatus.textContent = error.message; newsVideoInput.value = ''; newsVideoPreview.hidden = true; }
     });
 
     newsEditorForm.addEventListener('submit', async event => {
@@ -713,18 +809,20 @@
           if (firebaseAuth.currentUser) await signOut(firebaseAuth);
           await signInWithEmailAndPassword(firebaseAuth, email, authPassword);
         }
-        await push(latestNewsRef, {
+        const existing = editingNewsKey ? cachedNewsItems.find(item => item.key === editingNewsKey) : null;
+        const payload = {
           category: 'ONLINE BATTLE',
           title,
           summary: details.length > 110 ? `${details.slice(0, 109)}…` : details,
           details,
-          ...(pendingNewsImage ? { imageData: pendingNewsImage } : {}),
+          ...(pendingNewsImage ? { imageData: pendingNewsImage } : (existing?.imageData ? { imageData: existing.imageData } : {})),
+          ...(pendingNewsVideo ? { videoData: pendingNewsVideo } : (existing?.videoData ? { videoData: existing.videoData } : {})),
           updatedAt: Date.now()
-        });
-        newsSaveStatus.textContent = '保存しました。最新情報に反映されました。';
-        document.querySelector('#news-title').value = 'オンライン対戦';
-        document.querySelector('#news-body').value = '';
-        newsImageInput.value = ''; pendingNewsImage = ''; newsImagePreview.removeAttribute('src'); newsImagePreview.hidden = true;
+        };
+        if (editingNewsKey) await set(ref(database, `latestNews/onlineBattle/${editingNewsKey}`), payload);
+        else await push(latestNewsRef, payload);
+        newsSaveStatus.textContent = editingNewsKey ? '変更を上書き保存しました。' : '保存しました。最新情報に反映されました。';
+        resetNewsEditor();
       } catch (error) {
         console.error('Realtime Database write failed:', error);
         newsSaveStatus.textContent = error?.code?.startsWith('auth/')
