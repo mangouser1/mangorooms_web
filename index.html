@@ -277,6 +277,41 @@
       .archive-image img { aspect-ratio: 16 / 10; }
       .footer-row { align-items: flex-start; flex-direction: column; gap: 10px; }
     }
+
+    .board-nav-button { border:1px solid rgba(225,61,50,.7); padding:10px 13px; color:var(--paper); background:rgba(40,9,8,.55); font:10px var(--mono); letter-spacing:.08em; cursor:pointer; transition:.2s; }
+    .board-nav-button:hover { border-color:var(--red); background:rgba(95,17,14,.5); box-shadow:0 0 18px rgba(190,35,27,.22); }
+    .board-screen { min-height:calc(100svh - 76px); padding:48px 0 80px; background:radial-gradient(ellipse at 50% 0%,rgba(155,38,27,.12),transparent 50%),rgba(4,5,4,.96); }
+    .board-screen[hidden] { display:none; }
+    .board-wrap { width:min(920px,calc(100% - 40px)); margin:auto; }
+    .board-topline,.board-status,.board-compose-bottom { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .board-back { border:1px solid var(--line); padding:9px 13px; color:var(--paper); background:transparent; cursor:pointer; font:10px var(--mono); }
+    .board-screen h2 { margin:30px 0 12px; font:700 clamp(30px,5vw,48px)/1.2 var(--serif); }
+    .board-warning { color:#c3b99b; font-size:11px; line-height:1.9; border-left:2px solid var(--red); padding:8px 14px; background:rgba(120,25,20,.08); }
+    .board-status { justify-content:flex-start; margin:24px 0 12px; padding:12px 0; border-block:1px solid var(--line); color:var(--acid); font-size:9px; letter-spacing:.13em; }
+    #board-count { margin-left:auto; color:var(--muted); }
+    .board-messages { min-height:250px; max-height:52vh; overflow:auto; display:grid; align-content:start; gap:10px; padding:12px 4px 18px; }
+    .board-empty { color:var(--muted); text-align:center; padding:60px 10px; font-size:11px; }
+    .board-message { border:1px solid rgba(230,216,95,.17); background:rgba(20,20,13,.72); padding:13px 15px; overflow-wrap:anywhere; }
+    .board-message-head { display:flex; justify-content:space-between; gap:12px; color:var(--acid); font-size:9px; margin-bottom:9px; }
+    .board-message time { color:var(--muted); white-space:nowrap; }
+    .board-message-text { margin:0; white-space:pre-wrap; color:var(--paper); font:12px/1.9 var(--mono); }
+    .board-message-image { display:block; max-width:min(100%,520px); max-height:360px; object-fit:contain; margin-top:12px; border:1px solid var(--line); background:#050604; }
+    .board-image-expiry { display:block; margin-top:8px; color:#c17a6b; font-size:8px; letter-spacing:.08em; }
+    .board-composer { border:1px solid rgba(225,61,50,.38); padding:18px; background:rgba(15,12,9,.88); }
+    .board-field { display:grid; gap:7px; color:var(--muted); font-size:9px; letter-spacing:.12em; margin-bottom:14px; }
+    .board-field input,.board-field textarea { width:100%; border:1px solid var(--line); padding:11px; color:var(--paper); background:#090a07; font:11px/1.7 var(--mono); outline:none; }
+    .board-field input:focus,.board-field textarea:focus { border-color:var(--yellow); }
+    .board-field textarea { resize:vertical; }
+    .board-compose-bottom { justify-content:flex-start; flex-wrap:wrap; }
+    .board-image-pick { display:inline-flex; padding:10px 12px; border:1px solid var(--line); color:var(--paper); cursor:pointer; font-size:10px; }
+    .board-image-pick input { display:none; }
+    #board-image-status { color:var(--muted); font-size:9px; }
+    .board-send { margin-left:auto; border:1px solid rgba(225,61,50,.7); padding:12px 20px; color:#f0e5ce; background:linear-gradient(110deg,#35100d,#100c09); font:11px var(--mono); letter-spacing:.12em; cursor:pointer; }
+    .board-send:disabled { opacity:.45; cursor:wait; }
+    .board-limit,.board-error { margin:12px 0 0; color:var(--muted); font-size:9px; line-height:1.8; }
+    .board-error { color:#ff8175; min-height:1em; }
+    @media(max-width:760px) { .board-nav-button { text-align:left; padding:13px 8px; border:0; border-top:1px solid rgba(230,216,95,.1); } .board-screen { padding-top:28px; } .board-topline { align-items:flex-start; } .board-send { margin-left:0; } }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
@@ -292,6 +327,7 @@
         <a href="#archive">FOUND FOOTAGE</a>
         <a href="#trailer">TRAILER</a>
         <a href="#latest">LATEST INFO</a>
+        <button class="board-nav-button" id="open-board" type="button">リアルタイム掲示板へ移動</button>
       </nav>
       <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">MENU</button>
     </div>
@@ -423,12 +459,27 @@
       </div>
     </section>
 
+    <section class="board-screen" id="board-screen" hidden aria-labelledby="board-title">
+      <div class="board-wrap">
+        <div class="board-topline"><span class="eyebrow">LIVE TRANSMISSION / OPEN CHANNEL</span><button class="board-back" id="board-back" type="button">← サイトへ戻る</button></div>
+        <h2 id="board-title">リアルタイム掲示板</h2>
+        <p class="board-warning">ここでの会話と画像は全員にリアルタイムで共有されます。画像は投稿から24時間で期限切れとなり、自動削除されます。</p>
+        <div class="board-status"><span class="rec-dot"></span><span id="board-connection">接続待機中</span><span id="board-count">0 TRANSMISSIONS</span></div>
+        <div class="board-messages" id="board-messages" aria-live="polite"><p class="board-empty">通信記録を受信しています...</p></div>
+        <form class="board-composer" id="board-form">
+          <label class="board-field">表示名<input id="board-name" maxlength="20" placeholder="名前（空欄なら匿名）" autocomplete="nickname"></label>
+          <label class="board-field">メッセージ<textarea id="board-text" maxlength="500" rows="3" placeholder="メッセージを入力..."></textarea></label>
+          <div class="board-compose-bottom"><label class="board-image-pick">＋ 画像を添付<input id="board-image" type="file" accept="image/jpeg,image/png,image/webp"></label><span id="board-image-status">画像なし</span><button class="board-send" id="board-send" type="submit">送信する ↗</button></div>
+          <p class="board-limit">テキスト最大500文字 / 画像5MB以下（送信時にWebP圧縮） / 画像の保存期限24時間</p><p class="board-error" id="board-error" role="status"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
     import { getDatabase, limitToLast, onValue, orderByChild, push, query, ref, set } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
-    import { getAuth, inMemoryPersistence, setPersistence, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+    import { getAuth, inMemoryPersistence, setPersistence, signInAnonymously, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 
     const menuToggle = document.querySelector('#menu-toggle');
     const nav = document.querySelector('#site-nav');
@@ -617,6 +668,7 @@
     let latestNewsRef;
     let archiveImagesRef;
     let trailerVideoRef;
+    let chatMessagesRef;
     let database;
     let firebaseAuth;
     let authPersistenceReady = Promise.resolve();
@@ -674,6 +726,92 @@
       latestNewsRef = ref(database, 'latestNews/onlineBattle');
       archiveImagesRef = ref(database, 'latestNews/archiveImages');
       trailerVideoRef = ref(database, 'latestNews/trailerVideo');
+      chatMessagesRef = ref(database, 'chatMessages');
+
+      const boardScreen = document.querySelector('#board-screen');
+      const boardMessages = document.querySelector('#board-messages');
+      const boardForm = document.querySelector('#board-form');
+      const boardText = document.querySelector('#board-text');
+      const boardName = document.querySelector('#board-name');
+      const boardImage = document.querySelector('#board-image');
+      const boardImageStatus = document.querySelector('#board-image-status');
+      const boardError = document.querySelector('#board-error');
+      const boardSend = document.querySelector('#board-send');
+      const boardConnection = document.querySelector('#board-connection');
+      const boardCount = document.querySelector('#board-count');
+      let pendingBoardImage = '';
+      let boardListenerStarted = false;
+
+      function switchToBoard(show) {
+        document.querySelectorAll('main > section').forEach(section => {
+          if (section.id !== 'board-screen') section.hidden = show;
+        });
+        boardScreen.hidden = !show;
+        document.querySelector('.site-footer').hidden = show;
+        if (show) { window.scrollTo({top:0,behavior:'instant'}); startBoardListener(); }
+        else window.scrollTo({top:0,behavior:'instant'});
+      }
+      document.querySelector('#open-board').addEventListener('click', () => {
+        nav.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); switchToBoard(true);
+      });
+      document.querySelector('#board-back').addEventListener('click', () => switchToBoard(false));
+
+      function startBoardListener() {
+        if (boardListenerStarted) return;
+        boardListenerStarted = true;
+        const recent = query(chatMessagesRef, orderByChild('createdAt'), limitToLast(100));
+        onValue(recent, snapshot => {
+          const now = Date.now();
+          const items = Object.entries(snapshot.val() || {}).map(([id,value]) => ({id,...value}))
+            .filter(item => Number(item.expiresAt) > now && typeof item.text === 'string')
+            .sort((a,b) => Number(a.createdAt)-Number(b.createdAt));
+          boardMessages.replaceChildren();
+          boardCount.textContent = `${items.length} TRANSMISSIONS`;
+          if (!items.length) { const empty=document.createElement('p'); empty.className='board-empty'; empty.textContent='まだ通信記録はありません。最初のメッセージを送信してください。'; boardMessages.append(empty); }
+          for (const item of items) {
+            const article=document.createElement('article'); article.className='board-message';
+            const head=document.createElement('div'); head.className='board-message-head';
+            const name=document.createElement('span'); name.textContent=item.name || '匿名';
+            const time=document.createElement('time'); time.textContent=new Date(Number(item.createdAt)).toLocaleString('ja-JP'); head.append(name,time);
+            const message=document.createElement('p'); message.className='board-message-text'; message.textContent=item.text; article.append(head,message);
+            if (typeof item.imageData==='string' && item.imageData.startsWith('data:image/webp;base64,')) {
+              const image=document.createElement('img'); image.className='board-message-image'; image.src=item.imageData; image.alt='掲示板に添付された画像'; image.loading='lazy'; article.append(image);
+              const expiry=document.createElement('small'); expiry.className='board-image-expiry'; expiry.textContent='画像は投稿から24時間後に自動削除されます'; article.append(expiry);
+            }
+            boardMessages.append(article);
+          }
+          boardConnection.textContent='LIVE / 接続中'; boardMessages.scrollTop=boardMessages.scrollHeight;
+        }, error => { boardConnection.textContent='接続エラー'; boardError.textContent='読み込み失敗。Firebaseルールと匿名認証を確認してください。'; console.error(error); });
+      }
+
+      boardImage.addEventListener('change', async () => {
+        pendingBoardImage=''; boardImageStatus.textContent='画像を圧縮中...';
+        const file=boardImage.files?.[0];
+        if (!file) { boardImageStatus.textContent='画像なし'; return; }
+        try {
+          const data=await compressImageFile(file,5*1024*1024);
+          if (data.length>850000) throw new Error('圧縮後の画像が大きすぎます。小さい画像を選んでください。');
+          pendingBoardImage=data; boardImageStatus.textContent='画像を添付しました';
+        } catch(error) { boardImage.value=''; boardImageStatus.textContent='画像なし'; boardError.textContent=error.message; }
+      });
+
+      boardForm.addEventListener('submit', async event => {
+        event.preventDefault(); boardError.textContent='';
+        const textValue=boardText.value.trim();
+        if (!textValue && !pendingBoardImage) { boardError.textContent='メッセージか画像を入力してください。'; return; }
+        boardSend.disabled=true;
+        try {
+          await authPersistenceReady;
+          if (!firebaseAuth.currentUser) await signInAnonymously(firebaseAuth);
+          const now=Date.now();
+          const record={name:boardName.value.trim().slice(0,20)||'匿名',text:textValue,createdAt:now,expiresAt:now+86400000};
+          if (pendingBoardImage) record.imageData=pendingBoardImage;
+          await set(push(chatMessagesRef),record);
+          boardText.value=''; boardImage.value=''; pendingBoardImage=''; boardImageStatus.textContent='画像なし';
+        } catch(error) { console.error('Board send failed:',error); boardError.textContent='送信失敗。Firebaseの匿名認証が有効か、ルールが更新されているか確認してください。'; }
+        finally { boardSend.disabled=false; }
+      });
+
       onValue(trailerVideoRef, snapshot => {
         const saved = snapshot.val() || {};
         const player = document.querySelector('#trailer-video-player');
