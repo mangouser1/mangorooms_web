@@ -159,19 +159,6 @@
     .update-title { width: fit-content; max-width: 100%; margin: 24px 0 8px; padding: 0; border: 0; color: var(--paper); background: transparent; text-align: left; cursor: pointer; font: 22px/1.2 var(--serif); }
     .update-title:hover, .update-title:focus-visible { color: var(--yellow); outline: none; text-shadow: 0 0 14px rgba(230,216,95,.18); }
     .update-card p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.9; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .update-image { width: 100%; max-height: 250px; margin: 0 0 16px; border: 1px solid var(--line); object-fit: cover; aspect-ratio: 16 / 9; background: #080906; }
-    .news-detail-image { width: 100%; max-height: 360px; margin: 0 0 20px; border: 1px solid var(--line); object-fit: contain; background: #050604; }
-    .dialog-form input[type="file"] { padding: 10px; color: var(--muted); font-size: 9px; }
-    .image-preview { display: grid; gap: 8px; color: var(--muted); font-size: 9px; }
-    .image-preview img { width: 100%; max-height: 190px; object-fit: contain; border: 1px solid var(--line); background: #050604; }
-    .image-preview:empty { display: none; }
-    .admin-subhead { margin: 28px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--yellow); font: 20px/1.2 var(--serif); }
-    .archive-admin-slot { display: grid; gap: 10px; padding: 15px; border: 1px solid var(--line); background: rgba(230,216,95,.025); }
-    .archive-admin-slot h3 { margin: 0; color: var(--acid); font: 12px var(--mono); letter-spacing: .14em; }
-    .archive-admin-slot label { display: grid; gap: 7px; color: var(--muted); font-size: 9px; letter-spacing: .1em; }
-    .archive-admin-slot input, .archive-admin-slot textarea { width: 100%; border: 1px solid rgba(230,216,95,.24); padding: 10px; color: var(--paper); background: rgba(0,0,0,.42); font: 10px/1.7 var(--mono); }
-    .archive-admin-slot textarea { min-height: 58px; resize: vertical; }
-    .site-dialog { overflow: auto; }
     .update-foot { margin-top: auto; padding-top: 22px; color: var(--acid); font-size: 8px; letter-spacing: .15em; }
     .database-status { margin: 18px auto 0; max-width: 880px; color: #76745f; font-size: 8px; letter-spacing: .14em; text-align: right; }
     .database-status[data-state="online"] { color: var(--acid); }
@@ -196,6 +183,20 @@
     .dialog-error { min-height: 18px; margin: 0; color: #e98278; font-size: 9px; line-height: 1.7; }
     .dialog-note { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.8; }
     [hidden] { display: none !important; }
+    .admin-section { margin-top: 34px; padding-top: 25px; border-top: 1px solid var(--line); }
+    .admin-section h3 { margin: 0 0 8px; color: var(--yellow); font: 22px/1.2 var(--serif); }
+    .admin-section-intro { margin: 0 0 18px; color: var(--muted); font-size: 9px; line-height: 1.8; }
+    .archive-admin-grid { display: grid; gap: 16px; }
+    .archive-admin-item { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.22); }
+    .archive-admin-item h4 { margin: 0; color: var(--acid); font-size: 10px; font-weight: 400; letter-spacing: .14em; }
+    .archive-admin-item label { display: grid; gap: 6px; color: var(--muted); font-size: 8px; letter-spacing: .1em; }
+    .archive-admin-item input, .archive-admin-item textarea { width: 100%; min-width: 0; border: 1px solid rgba(230,216,95,.24); padding: 9px; color: var(--paper); background: rgba(0,0,0,.42); font: 10px/1.7 var(--mono); }
+    .archive-admin-item textarea { min-height: 58px; resize: vertical; }
+    .archive-admin-preview { max-height: 150px; width: 100%; object-fit: contain; background: #050604; border: 1px solid var(--line); }
+    .image-preview { max-width: 100%; max-height: 180px; margin-top: 8px; object-fit: contain; background: #050604; }
+    .news-image { width: 100%; max-height: 320px; margin: 18px 0; object-fit: contain; background: #050604; border: 1px solid var(--line); }
+    .update-image { width: 100%; max-height: 230px; margin-top: 16px; object-fit: cover; border: 1px solid var(--line); }
+    .admin-help { color: var(--muted); font-size: 8px; line-height: 1.8; }
 
     .site-footer { border-top: 1px solid var(--line); padding: 27px 0 38px; color: #74715d; font-size: 8px; letter-spacing: .16em; }
     .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -317,18 +318,9 @@
           <p class="section-intro">破損したテープから復元された静止画。<br>撮影者の記録は、ここで途切れている。</p>
         </div>
         <div class="archive-grid" id="archive-grid">
-          <article class="archive-card reveal">
-            <div class="archive-image"><span class="archive-stamp">● RECOVERED</span><img src="assets/exit-door.jpg" alt="黄色い壁の通路に現れた緑色の出口" loading="lazy"><span class="archive-index">FRAME 001 / 24 FPS</span></div>
-            <div class="archive-copy"><span class="eyebrow">CAM 01 — 03:26 AM</span><h3>出口の向こう</h3><p>扉の先から、誰かがこちらを見ている。</p><div class="archive-time">TAPE: BKR_0001 &nbsp; / &nbsp; SIGNAL 42%</div></div>
-          </article>
-          <article class="archive-card reveal">
-            <div class="archive-image"><span class="archive-stamp">● RECOVERED</span><img src="assets/red-corridor.jpg" alt="赤茶色の照明が落ちる、空の廊下" loading="lazy"><span class="archive-index">FRAME 008 / 24 FPS</span></div>
-            <div class="archive-copy"><span class="eyebrow">CAM 02 — 03:20 AM</span><h3>赤い部屋</h3><p>照明の色が変わった。壁の向こうで足音がする。</p><div class="archive-time">TAPE: BKR_0002 &nbsp; / &nbsp; SIGNAL 31%</div></div>
-          </article>
-          <article class="archive-card reveal">
-            <div class="archive-image"><span class="archive-stamp">● RECOVERED</span><img src="assets/unknown-entity.jpg" alt="暗い廊下に現れた、不明な人影" loading="lazy"><span class="archive-index">FRAME 014 / 24 FPS</span></div>
-            <div class="archive-copy"><span class="eyebrow">CAM 03 — 03:16 AM</span><h3>未確認の影</h3><p>ライトの前に、説明できない輪郭が浮かんだ。</p><div class="archive-time">TAPE: BKR_0003 &nbsp; / &nbsp; SIGNAL 09%</div></div>
-          </article>
+          <article class="archive-card reveal"><div class="archive-image"><span class="archive-stamp">● RECOVERED</span><img src="assets/exit-door.jpg" alt="黄色い壁の通路に現れた緑色の出口" loading="lazy"><span class="archive-index">FRAME 001 / 24 FPS</span></div><div class="archive-copy"><span class="eyebrow">CAM 01 — 03:26 AM</span><h3>出口の向こう</h3><p>扉の先から、誰かがこちらを見ている。</p><div class="archive-time">TAPE: BKR_0001 &nbsp; / &nbsp; SIGNAL 42%</div></div></article>
+          <article class="archive-card reveal"><div class="archive-image"><span class="archive-stamp">● RECOVERED</span><img src="assets/red-corridor.jpg" alt="赤茶色の照明が落ちる、空の廊下" loading="lazy"><span class="archive-index">FRAME 008 / 24 FPS</span></div><div class="archive-copy"><span class="eyebrow">CAM 02 — 03:20 AM</span><h3>赤い部屋</h3><p>照明の色が変わった。壁の向こうで足音がする。</p><div class="archive-time">TAPE: BKR_0002 &nbsp; / &nbsp; SIGNAL 31%</div></div></article>
+          <article class="archive-card reveal"><div class="archive-image"><span class="archive-stamp">● RECOVERED</span><img src="assets/unknown-entity.jpg" alt="暗い廊下に現れた、不明な人影" loading="lazy"><span class="archive-index">FRAME 014 / 24 FPS</span></div><div class="archive-copy"><span class="eyebrow">CAM 03 — 03:16 AM</span><h3>未確認の影</h3><p>ライトの前に、説明できない輪郭が浮かんだ。</p><div class="archive-time">TAPE: BKR_0003 &nbsp; / &nbsp; SIGNAL 09%</div></div></article>
         </div>
       </div>
     </section>
@@ -363,7 +355,7 @@
             <p class="dialog-kicker">ONLINE BATTLE / FULL TRANSMISSION</p>
             <h2 id="news-detail-title">オンライン対戦</h2>
             <time class="dialog-time" id="news-detail-date"></time>
-            <img class="news-detail-image" id="news-detail-image" alt="投稿に添付された画像" hidden>
+            <img class="news-image" id="news-detail-image" alt="投稿画像" hidden>
             <p class="dialog-copy" id="news-detail-copy"></p>
           </div>
         </dialog>
@@ -385,49 +377,27 @@
               <form class="dialog-form" id="news-editor-form">
                 <label for="news-title">見出し<input id="news-title" maxlength="60" value="オンライン対戦" required></label>
                 <label for="news-body">詳細<textarea id="news-body" maxlength="1200" placeholder="オンライン対戦についての最新情報を入力" required></textarea></label>
-                <label for="news-image">画像を添付（任意・5MBまで）<input id="news-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
-                <div class="image-preview" id="news-image-preview" aria-live="polite"></div>
+                <label for="news-image-file">画像（任意・Realtime Databaseに直接保存）<input id="news-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+                <img id="news-image-preview" class="image-preview" alt="投稿画像プレビュー" hidden>
                 <label for="firebase-admin-email">FIREBASE ADMIN EMAIL<input id="firebase-admin-email" type="email" autocomplete="username" required></label>
                 <label for="firebase-admin-password">FIREBASE AUTH PASSWORD<input id="firebase-admin-password" type="password" autocomplete="current-password" required></label>
                 <p class="dialog-error" id="news-save-status" aria-live="polite"></p>
                 <button class="dialog-submit" id="news-save-button" type="submit">最新情報を保存</button>
-                <p class="dialog-note">保存先: Firebase Realtime Database / onlineBattle<br>管理者のFirebase Authアカウントで保存します。</p>
+                <p class="dialog-note">保存先: Firebase Realtime Database / onlineBattle<br>画像もBase64形式でRealtime Databaseに直接保存します。Storageは使用しません。</p>
               </form>
-
-              <h3 class="admin-subhead">FOUND FOOTAGE / 画像3枚の管理</h3>
-              <p class="dialog-note">「失われた映像」に表示する3枚の画像・見出し・説明をここから変更できます。画像を選ばなければ、現在の画像をそのまま使います。</p>
-              <form class="dialog-form" id="archive-editor-form">
-                <div class="archive-admin-slot">
-                  <h3>FRAME 001 / ARCHIVE 01</h3>
-                  <label>見出し<input name="title" maxlength="50" value="出口の向こう" required></label>
-                  <label>説明<textarea name="description" maxlength="240">扉の先から、誰かがこちらを見ている。</textarea></label>
-                  <label>カメラ・時刻<input name="eyebrow" maxlength="60" value="CAM 01 — 03:26 AM"></label>
-                  <label>テープ情報<input name="tape" maxlength="80" value="TAPE: BKR_0001 / SIGNAL 42%"></label>
-                  <label>画像を変更<input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
-                  <div class="image-preview" data-archive-preview="0"></div>
-                </div>
-                <div class="archive-admin-slot">
-                  <h3>FRAME 008 / ARCHIVE 02</h3>
-                  <label>見出し<input name="title" maxlength="50" value="赤い部屋" required></label>
-                  <label>説明<textarea name="description" maxlength="240">照明の色が変わった。壁の向こうで足音がする。</textarea></label>
-                  <label>カメラ・時刻<input name="eyebrow" maxlength="60" value="CAM 02 — 03:20 AM"></label>
-                  <label>テープ情報<input name="tape" maxlength="80" value="TAPE: BKR_0002 / SIGNAL 31%"></label>
-                  <label>画像を変更<input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
-                  <div class="image-preview" data-archive-preview="1"></div>
-                </div>
-                <div class="archive-admin-slot">
-                  <h3>FRAME 014 / ARCHIVE 03</h3>
-                  <label>見出し<input name="title" maxlength="50" value="未確認の影" required></label>
-                  <label>説明<textarea name="description" maxlength="240">ライトの前に、説明できない輪郭が浮かんだ。</textarea></label>
-                  <label>カメラ・時刻<input name="eyebrow" maxlength="60" value="CAM 03 — 03:16 AM"></label>
-                  <label>テープ情報<input name="tape" maxlength="80" value="TAPE: BKR_0003 / SIGNAL 09%"></label>
-                  <label>画像を変更<input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
-                  <div class="image-preview" data-archive-preview="2"></div>
+              <section class="admin-section" aria-labelledby="archive-admin-title">
+                <p class="dialog-kicker">FOUND FOOTAGE / IMAGE ARCHIVE</p>
+                <h3 id="archive-admin-title">失われた映像を管理</h3>
+                <p class="admin-section-intro">3枚の画像と表示内容を編集できます。画像は圧縮してRealtime Databaseへ直接保存します。</p>
+                <div class="archive-admin-grid" id="archive-admin-grid">
+                  <div class="archive-admin-item" data-slot="1"><h4>IMAGE SLOT 001</h4><label>画像<input type="file" data-field="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><img class="archive-admin-preview" data-field="preview" alt="画像プレビュー" hidden><label>見出し<input data-field="title" maxlength="50" value="出口の向こう"></label><label>説明<textarea data-field="description" maxlength="240">扉の先から、誰かがこちらを見ている。</textarea></label><label>カメラ・時刻<input data-field="eyebrow" maxlength="60" value="CAM 01 — 03:26 AM"></label><label>テープ情報<input data-field="tape" maxlength="80" value="TAPE: BKR_0001 / SIGNAL 42%"></label><label>フレーム番号<input data-field="frame" maxlength="40" value="FRAME 001 / 24 FPS"></label></div>
+                  <div class="archive-admin-item" data-slot="2"><h4>IMAGE SLOT 002</h4><label>画像<input type="file" data-field="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><img class="archive-admin-preview" data-field="preview" alt="画像プレビュー" hidden><label>見出し<input data-field="title" maxlength="50" value="赤い部屋"></label><label>説明<textarea data-field="description" maxlength="240">照明の色が変わった。壁の向こうで足音がする。</textarea></label><label>カメラ・時刻<input data-field="eyebrow" maxlength="60" value="CAM 02 — 03:20 AM"></label><label>テープ情報<input data-field="tape" maxlength="80" value="TAPE: BKR_0002 / SIGNAL 31%"></label><label>フレーム番号<input data-field="frame" maxlength="40" value="FRAME 008 / 24 FPS"></label></div>
+                  <div class="archive-admin-item" data-slot="3"><h4>IMAGE SLOT 003</h4><label>画像<input type="file" data-field="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><img class="archive-admin-preview" data-field="preview" alt="画像プレビュー" hidden><label>見出し<input data-field="title" maxlength="50" value="未確認の影"></label><label>説明<textarea data-field="description" maxlength="240">ライトの前に、説明できない輪郭が浮かんだ。</textarea></label><label>カメラ・時刻<input data-field="eyebrow" maxlength="60" value="CAM 03 — 03:16 AM"></label><label>テープ情報<input data-field="tape" maxlength="80" value="TAPE: BKR_0003 / SIGNAL 09%"></label><label>フレーム番号<input data-field="frame" maxlength="40" value="FRAME 014 / 24 FPS"></label></div>
                 </div>
                 <p class="dialog-error" id="archive-save-status" aria-live="polite"></p>
-                <button class="dialog-submit" id="archive-save-button" type="submit">画像3枚の設定を保存</button>
-                <p class="dialog-note">画像はFirebase Storage、表示内容はRealtime Database / latestNews/archiveImages に保存します。</p>
-              </form>
+                <button class="dialog-submit" id="archive-save-button" type="button">画像3枚の設定を保存</button>
+                <p class="admin-help">画像ファイルは最大5MB。保存時に長辺1200px以内のWebPへ圧縮します。GIFは先頭フレームの静止画になります。</p>
+              </section>
             </div>
           </div>
         </dialog>
@@ -442,7 +412,6 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
     import { getDatabase, limitToLast, onValue, orderByChild, push, query, ref, set } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
     import { getAuth, inMemoryPersistence, setPersistence, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-    import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js';
 
     const menuToggle = document.querySelector('#menu-toggle');
     const nav = document.querySelector('#site-nav');
@@ -472,7 +441,6 @@
       authDomain: 'taipinguchan.firebaseapp.com',
       databaseURL: 'https://taipinguchan-default-rtdb.asia-southeast1.firebasedatabase.app',
       projectId: 'taipinguchan',
-      storageBucket: 'taipinguchan.firebasestorage.app',
       messagingSenderId: '181127289968',
       appId: '1:181127289968:web:03fcebc36e39137b3068b5'
     };
@@ -498,54 +466,14 @@
       databaseStatus.textContent = message;
     }
 
-    function safeImageURL(value) {
-      if (typeof value !== 'string' || !value) return '';
-      try {
-        const url = new URL(value);
-        return url.protocol === 'https:' ? url.href : '';
-      } catch { return ''; }
-    }
-
     function openNews(item) {
       document.querySelector('#news-detail-title').textContent = item.title || 'オンライン対戦';
       document.querySelector('#news-detail-date').textContent = formatNewsDate(item.updatedAt);
       document.querySelector('#news-detail-copy').textContent = item.details || item.summary || '';
-      const image = document.querySelector('#news-detail-image');
-      const imageURL = safeImageURL(item.imageUrl);
-      image.hidden = !imageURL;
-      if (imageURL) image.src = imageURL;
-      else image.removeAttribute('src');
+      const detailImage = document.querySelector('#news-detail-image');
+      if (typeof item.imageData === 'string' && item.imageData.startsWith('data:image/')) { detailImage.src = item.imageData; detailImage.hidden = false; }
+      else { detailImage.removeAttribute('src'); detailImage.hidden = true; }
       newsDialog.showModal();
-    }
-
-    const archiveGrid = document.querySelector('#archive-grid');
-    const fallbackArchive = [
-      { imageUrl: 'assets/exit-door.jpg', title: '出口の向こう', description: '扉の先から、誰かがこちらを見ている。', eyebrow: 'CAM 01 — 03:26 AM', tape: 'TAPE: BKR_0001 / SIGNAL 42%', frame: 'FRAME 001 / 24 FPS' },
-      { imageUrl: 'assets/red-corridor.jpg', title: '赤い部屋', description: '照明の色が変わった。壁の向こうで足音がする。', eyebrow: 'CAM 02 — 03:20 AM', tape: 'TAPE: BKR_0002 / SIGNAL 31%', frame: 'FRAME 008 / 24 FPS' },
-      { imageUrl: 'assets/unknown-entity.jpg', title: '未確認の影', description: 'ライトの前に、説明できない輪郭が浮かんだ。', eyebrow: 'CAM 03 — 03:16 AM', tape: 'TAPE: BKR_0003 / SIGNAL 09%', frame: 'FRAME 014 / 24 FPS' }
-    ];
-    let archiveItems = fallbackArchive.map(item => ({ ...item }));
-
-    function renderArchive(items) {
-      const list = Array.isArray(items) && items.length ? items.slice(0, 3) : fallbackArchive;
-      archiveItems = [0, 1, 2].map(index => ({ ...fallbackArchive[index], ...(list[index] || {}) }));
-      archiveGrid.replaceChildren();
-      archiveItems.forEach((item, index) => {
-        const card = document.createElement('article'); card.className = 'archive-card reveal';
-        const imageWrap = document.createElement('div'); imageWrap.className = 'archive-image';
-        const stamp = document.createElement('span'); stamp.className = 'archive-stamp'; stamp.textContent = '● RECOVERED';
-        const image = document.createElement('img'); image.src = safeImageURL(item.imageUrl) || fallbackArchive[index].imageUrl;
-        image.alt = item.title || '復元された記録映像'; image.loading = 'lazy';
-        const frame = document.createElement('span'); frame.className = 'archive-index'; frame.textContent = item.frame || fallbackArchive[index].frame;
-        imageWrap.append(stamp, image, frame);
-        const copy = document.createElement('div'); copy.className = 'archive-copy';
-        const eyebrow = document.createElement('span'); eyebrow.className = 'eyebrow'; eyebrow.textContent = item.eyebrow || fallbackArchive[index].eyebrow;
-        const title = document.createElement('h3'); title.textContent = item.title || fallbackArchive[index].title;
-        const description = document.createElement('p'); description.textContent = item.description || '';
-        const tape = document.createElement('div'); tape.className = 'archive-time'; tape.textContent = item.tape || fallbackArchive[index].tape;
-        copy.append(eyebrow, title, description, tape); card.append(imageWrap, copy); archiveGrid.append(card);
-        if (typeof revealObserver !== 'undefined') revealObserver.observe(card);
-      });
     }
 
     function renderNews(items) {
@@ -571,28 +499,73 @@
         title.setAttribute('aria-haspopup', 'dialog');
         title.addEventListener('click', () => openNews(item));
 
-        const imageURL = safeImageURL(item.imageUrl);
-        if (imageURL) {
-          const image = document.createElement('img');
-          image.className = 'update-image';
-          image.src = imageURL;
-          image.alt = '投稿に添付された画像';
-          image.loading = 'lazy';
-          image.referrerPolicy = 'no-referrer';
-          card.append(image);
-        }
-
         const summary = document.createElement('p');
         summary.textContent = item.summary || item.details || '';
         const foot = document.createElement('div');
         foot.className = 'update-foot';
         foot.textContent = `ONLINE TRANSMISSION / ${String(index + 1).padStart(3, '0')}`;
-        card.append(meta, title, summary, foot);
+        card.append(meta, title, summary);
+        if (typeof item.imageData === 'string' && item.imageData.startsWith('data:image/')) {
+          const image = document.createElement('img'); image.className = 'update-image'; image.src = item.imageData; image.alt = '最新情報の添付画像'; card.append(image);
+        }
+        card.append(foot);
         updatesGrid.append(card);
       });
     }
 
-    renderArchive(fallbackArchive);
+    const defaultArchive = [
+      { image: 'assets/exit-door.jpg', eyebrow: 'CAM 01 — 03:26 AM', title: '出口の向こう', description: '扉の先から、誰かがこちらを見ている。', tape: 'TAPE: BKR_0001 / SIGNAL 42%', frame: 'FRAME 001 / 24 FPS' },
+      { image: 'assets/red-corridor.jpg', eyebrow: 'CAM 02 — 03:20 AM', title: '赤い部屋', description: '照明の色が変わった。壁の向こうで足音がする。', tape: 'TAPE: BKR_0002 / SIGNAL 31%', frame: 'FRAME 008 / 24 FPS' },
+      { image: 'assets/unknown-entity.jpg', eyebrow: 'CAM 03 — 03:16 AM', title: '未確認の影', description: 'ライトの前に、説明できない輪郭が浮かんだ。', tape: 'TAPE: BKR_0003 / SIGNAL 09%', frame: 'FRAME 014 / 24 FPS' }
+    ];
+
+    function renderArchive(saved = {}) {
+      const grid = document.querySelector('#archive-grid');
+      if (!grid) return;
+      grid.replaceChildren();
+      defaultArchive.forEach((fallback, index) => {
+        const item = saved[String(index + 1)] || {};
+        const article = document.createElement('article'); article.className = 'archive-card reveal is-visible';
+        const imageWrap = document.createElement('div'); imageWrap.className = 'archive-image';
+        const stamp = document.createElement('span'); stamp.className = 'archive-stamp'; stamp.textContent = '● RECOVERED';
+        const image = document.createElement('img'); image.loading = 'lazy'; image.alt = item.title || fallback.title;
+        image.src = (typeof item.imageData === 'string' && item.imageData.startsWith('data:image/')) ? item.imageData : fallback.image;
+        const frame = document.createElement('span'); frame.className = 'archive-index'; frame.textContent = item.frame || fallback.frame;
+        imageWrap.append(stamp, image, frame);
+        const copy = document.createElement('div'); copy.className = 'archive-copy';
+        const eyebrow = document.createElement('span'); eyebrow.className = 'eyebrow'; eyebrow.textContent = item.eyebrow || fallback.eyebrow;
+        const title = document.createElement('h3'); title.textContent = item.title || fallback.title;
+        const description = document.createElement('p'); description.textContent = item.description || fallback.description;
+        const tape = document.createElement('div'); tape.className = 'archive-time'; tape.textContent = item.tape || fallback.tape;
+        copy.append(eyebrow, title, description, tape); article.append(imageWrap, copy); grid.append(article);
+      });
+    }
+    renderArchive();
+
+    function compressImageFile(file, maxBytes = 5 * 1024 * 1024) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) return reject(new Error('画像ファイルを選択してください。'));
+        if (file.size > maxBytes) return reject(new Error('画像は5MB以下にしてください。'));
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('画像を読み込めませんでした。'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('画像を開けませんでした。'));
+          img.onload = () => {
+            const scale = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+            const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(img.naturalWidth * scale)); canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            const ctx = canvas.getContext('2d'); ctx.fillStyle = '#11110b'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            let quality = .78, data = canvas.toDataURL('image/webp', quality);
+            while (data.length > 1200000 && quality > .42) { quality -= .08; data = canvas.toDataURL('image/webp', quality); }
+            if (data.length > 1200000) return reject(new Error('圧縮後の画像が大きすぎます。別の画像を選んでください。'));
+            resolve(data);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     renderNews([fallbackNews]);
 
     document.querySelectorAll('[data-close-dialog]').forEach(button => {
@@ -612,53 +585,14 @@
     const newsEditorForm = document.querySelector('#news-editor-form');
     const newsSaveStatus = document.querySelector('#news-save-status');
     const newsSaveButton = document.querySelector('#news-save-button');
-    const newsImageInput = document.querySelector('#news-image');
-    const newsImagePreview = document.querySelector('#news-image-preview');
-    let previewObjectURL = '';
-    let firebaseStorage;
     let adminClickCount = 0;
     let adminClickTimer;
     let adminUnlocked = false;
     let latestNewsRef;
     let archiveImagesRef;
+    let database;
     let firebaseAuth;
     let authPersistenceReady = Promise.resolve();
-    const archiveEditorForm = document.querySelector('#archive-editor-form');
-    const archiveSaveStatus = document.querySelector('#archive-save-status');
-    const archiveSaveButton = document.querySelector('#archive-save-button');
-    const archivePreviewURLs = [];
-
-    function populateArchiveEditor() {
-      const slots = [...archiveEditorForm.querySelectorAll('.archive-admin-slot')];
-      slots.forEach((slot, index) => {
-        const item = archiveItems[index] || fallbackArchive[index];
-        slot.querySelector('[name="title"]').value = item.title || '';
-        slot.querySelector('[name="description"]').value = item.description || '';
-        slot.querySelector('[name="eyebrow"]').value = item.eyebrow || '';
-        slot.querySelector('[name="tape"]').value = item.tape || '';
-        slot.querySelector('[name="image"]').value = '';
-        const preview = slot.querySelector('.image-preview'); preview.replaceChildren();
-        const current = document.createElement('span'); current.textContent = `現在の画像: ${item.imageUrl || '未設定'}`; preview.append(current);
-      });
-      archiveSaveStatus.textContent = '';
-    }
-
-    archiveEditorForm.querySelectorAll('.archive-admin-slot input[type="file"]').forEach((input, index) => {
-      input.addEventListener('change', () => {
-        const file = input.files?.[0];
-        const preview = archiveEditorForm.querySelector(`[data-archive-preview="${index}"]`);
-        preview.replaceChildren();
-        if (!file) return;
-        const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-        if (!allowed.includes(file.type) || file.size > 5 * 1024 * 1024) {
-          input.value = ''; archiveSaveStatus.textContent = '各画像はJPG・PNG・WEBP・GIF形式、5MB以下にしてください。'; return;
-        }
-        if (archivePreviewURLs[index]) URL.revokeObjectURL(archivePreviewURLs[index]);
-        archivePreviewURLs[index] = URL.createObjectURL(file);
-        const img = document.createElement('img'); img.src = archivePreviewURLs[index]; img.alt = `画像${index + 1}のプレビュー`;
-        preview.append(img);
-      });
-    });
 
     adminHotspot.addEventListener('click', () => {
       adminClickCount += 1;
@@ -688,30 +622,7 @@
       adminLoginView.hidden = true;
       adminEditorView.hidden = false;
       newsSaveStatus.textContent = '';
-      populateArchiveEditor();
       requestAnimationFrame(() => document.querySelector('#news-title').focus());
-    });
-
-    newsImageInput.addEventListener('change', () => {
-      if (previewObjectURL) URL.revokeObjectURL(previewObjectURL);
-      previewObjectURL = '';
-      newsImagePreview.replaceChildren();
-      const file = newsImageInput.files?.[0];
-      if (!file) return;
-      const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-      if (!allowed.includes(file.type) || file.size > 5 * 1024 * 1024) {
-        newsImageInput.value = '';
-        newsSaveStatus.textContent = 'JPG・PNG・WEBP・GIF形式、5MB以下の画像を選択してください。';
-        return;
-      }
-      previewObjectURL = URL.createObjectURL(file);
-      const img = document.createElement('img');
-      img.src = previewObjectURL;
-      img.alt = '添付画像のプレビュー';
-      const caption = document.createElement('span');
-      caption.textContent = `${file.name} / ${(file.size / 1024 / 1024).toFixed(2)} MB`;
-      newsImagePreview.append(img, caption);
-      newsSaveStatus.textContent = '';
     });
 
     adminDialog.addEventListener('close', () => {
@@ -722,32 +633,35 @@
       adminLoginError.textContent = '';
       newsSaveStatus.textContent = '';
       newsEditorForm.reset();
-      archiveEditorForm.reset();
-      archivePreviewURLs.forEach(url => { if (url) URL.revokeObjectURL(url); });
-      archiveEditorForm.querySelectorAll('.image-preview').forEach(preview => preview.replaceChildren());
-      if (previewObjectURL) URL.revokeObjectURL(previewObjectURL);
-      previewObjectURL = '';
-      newsImagePreview.replaceChildren();
+      pendingNewsImage = ''; newsImagePreview.removeAttribute('src'); newsImagePreview.hidden = true;
+      document.querySelectorAll('.archive-admin-item [data-field="file"]').forEach(input => { input.value = ''; });
       document.querySelector('#firebase-admin-password').value = '';
       if (firebaseAuth?.currentUser) signOut(firebaseAuth).catch(error => console.warn('Firebase sign-out failed:', error));
     });
 
     try {
       const firebaseApp = initializeApp(firebaseConfig);
-      const database = getDatabase(firebaseApp);
-      firebaseStorage = getStorage(firebaseApp);
+      database = getDatabase(firebaseApp);
       firebaseAuth = getAuth(firebaseApp);
       authPersistenceReady = setPersistence(firebaseAuth, inMemoryPersistence);
       latestNewsRef = ref(database, 'latestNews/onlineBattle');
       archiveImagesRef = ref(database, 'latestNews/archiveImages');
       onValue(archiveImagesRef, snapshot => {
-        const stored = snapshot.val();
-        if (stored && typeof stored === 'object') {
-          const list = [0, 1, 2].map(index => stored[String(index + 1)] || stored[index] || null);
-          if (list.some(Boolean)) renderArchive(list);
-        }
-      }, error => console.warn('Archive image read failed:', error));
-      renderArchive(fallbackArchive);
+        const saved = snapshot.val() || {};
+        renderArchive(saved);
+        document.querySelectorAll('.archive-admin-item').forEach(item => {
+          const value = saved[item.dataset.slot];
+          if (!value) return;
+          for (const field of ['title', 'description', 'eyebrow', 'tape', 'frame']) {
+            const input = item.querySelector(`[data-field=\"${field}\"]`);
+            if (input && document.activeElement !== input && typeof value[field] === 'string') input.value = value[field];
+          }
+          const preview = item.querySelector('[data-field=\"preview\"]');
+          if (preview && typeof value.imageData === 'string' && value.imageData.startsWith('data:image/')) {
+            preview.src = value.imageData; preview.hidden = false;
+          }
+        });
+      }, error => console.error('Archive image read failed:', error));
       const recentNews = query(latestNewsRef, orderByChild('updatedAt'), limitToLast(20));
       onValue(recentNews, snapshot => {
         const stored = snapshot.val() || {};
@@ -766,6 +680,17 @@
       setDatabaseStatus('error', 'REMOTE ARCHIVE / UNAVAILABLE');
     }
 
+    const newsImageInput = document.querySelector('#news-image-file');
+    const newsImagePreview = document.querySelector('#news-image-preview');
+    let pendingNewsImage = '';
+    newsImageInput.addEventListener('change', async () => {
+      pendingNewsImage = '';
+      const file = newsImageInput.files?.[0];
+      if (!file) { newsImagePreview.hidden = true; return; }
+      try { pendingNewsImage = await compressImageFile(file); newsImagePreview.src = pendingNewsImage; newsImagePreview.hidden = false; }
+      catch (error) { newsSaveStatus.textContent = error.message; newsImageInput.value = ''; newsImagePreview.hidden = true; }
+    });
+
     newsEditorForm.addEventListener('submit', async event => {
       event.preventDefault();
       if (!adminUnlocked) return;
@@ -777,16 +702,10 @@
       const details = document.querySelector('#news-body').value.trim();
       const email = document.querySelector('#firebase-admin-email').value.trim();
       const authPassword = document.querySelector('#firebase-admin-password').value;
-      const imageFile = newsImageInput.files?.[0] || null;
-      if (!title || (!details && !imageFile)) return;
-      const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-      if (imageFile && (!allowedImageTypes.includes(imageFile.type) || imageFile.size > 5 * 1024 * 1024)) {
-        newsSaveStatus.textContent = 'JPG・PNG・WEBP・GIF形式、5MB以下の画像を選択してください。';
-        return;
-      }
+      if (!title || !details) return;
 
       newsSaveButton.disabled = true;
-      newsSaveStatus.textContent = '管理者を認証中…';
+      newsSaveStatus.textContent = '記録を送信中…';
       try {
         if (!firebaseAuth) throw new Error('Firebase Authentication is unavailable.');
         await authPersistenceReady;
@@ -794,129 +713,80 @@
           if (firebaseAuth.currentUser) await signOut(firebaseAuth);
           await signInWithEmailAndPassword(firebaseAuth, email, authPassword);
         }
-        let imageUrl = '';
-        let imagePath = '';
-        if (imageFile) {
-          if (!firebaseStorage) throw new Error('Firebase Storage is unavailable.');
-          const safeName = imageFile.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80) || 'image';
-          imagePath = `news/onlineBattle/${firebaseAuth.currentUser.uid}/${Date.now()}_${safeName}`;
-          const uploadTask = uploadBytesResumable(storageRef(firebaseStorage, imagePath), imageFile, {
-            contentType: imageFile.type,
-            cacheControl: 'public,max-age=3600'
-          });
-          imageUrl = await new Promise((resolve, reject) => {
-            uploadTask.on('state_changed', snapshot => {
-              const percent = Math.round(snapshot.bytesTransferred / snapshot.totalBytes * 100);
-              newsSaveStatus.textContent = `画像をアップロード中… ${percent}%`;
-            }, reject, async () => {
-              try { resolve(await getDownloadURL(uploadTask.snapshot.ref)); }
-              catch (error) { reject(error); }
-            });
-          });
-        }
-        newsSaveStatus.textContent = '投稿を保存中…';
         await push(latestNewsRef, {
           category: 'ONLINE BATTLE',
           title,
           summary: details.length > 110 ? `${details.slice(0, 109)}…` : details,
           details,
-          ...(imageUrl ? { imageUrl, imagePath } : {}),
+          ...(pendingNewsImage ? { imageData: pendingNewsImage } : {}),
           updatedAt: Date.now()
         });
         newsSaveStatus.textContent = '保存しました。最新情報に反映されました。';
         document.querySelector('#news-title').value = 'オンライン対戦';
         document.querySelector('#news-body').value = '';
-        newsImageInput.value = '';
-        if (previewObjectURL) URL.revokeObjectURL(previewObjectURL);
-        previewObjectURL = '';
-        newsImagePreview.replaceChildren();
+        newsImageInput.value = ''; pendingNewsImage = ''; newsImagePreview.removeAttribute('src'); newsImagePreview.hidden = true;
       } catch (error) {
         console.error('Realtime Database write failed:', error);
         newsSaveStatus.textContent = error?.code?.startsWith('auth/')
           ? 'Firebase Authのメール・パスワード、またはEmail/Password設定を確認してください。'
-          : error?.code?.startsWith('storage/')
-            ? '画像を保存できません。Firebase Storageの有効化とStorageルールを確認してください。'
-            : '保存できません。Realtime Databaseルールの管理者UIDを確認してください。';
+          : '保存できません。Realtime Databaseルールの管理者UIDを確認してください。';
       } finally {
         newsSaveButton.disabled = false;
       }
     });
 
-    archiveEditorForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      if (!adminUnlocked) return;
-      if (!archiveImagesRef || !firebaseStorage || !firebaseAuth) {
-        archiveSaveStatus.textContent = 'Firebaseに接続できません。StorageとRealtime Databaseの設定を確認してください。'; return;
-      }
+    const archiveSaveButton = document.querySelector('#archive-save-button');
+    const archiveSaveStatus = document.querySelector('#archive-save-status');
+    document.querySelectorAll('.archive-admin-item').forEach(item => {
+      const fileInput = item.querySelector('[data-field="file"]');
+      const preview = item.querySelector('[data-field="preview"]');
+      fileInput.addEventListener('change', async () => {
+        const file = fileInput.files?.[0];
+        if (!file) { preview.hidden = true; return; }
+        try { const data = await compressImageFile(file); preview.src = data; preview.hidden = false; }
+        catch (error) { archiveSaveStatus.textContent = error.message; fileInput.value = ''; preview.hidden = true; }
+      });
+    });
+
+    archiveSaveButton.addEventListener('click', async () => {
+      if (!adminUnlocked || !archiveImagesRef) return;
       const email = document.querySelector('#firebase-admin-email').value.trim();
       const authPassword = document.querySelector('#firebase-admin-password').value;
-      const slots = [...archiveEditorForm.querySelectorAll('.archive-admin-slot')];
-      const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-      for (const slot of slots) {
-        const file = slot.querySelector('[name="image"]').files?.[0];
-        if (file && (!allowed.includes(file.type) || file.size > 5 * 1024 * 1024)) {
-          archiveSaveStatus.textContent = '各画像はJPG・PNG・WEBP・GIF形式、5MB以下にしてください。'; return;
-        }
-      }
-      archiveSaveButton.disabled = true;
-      archiveSaveStatus.textContent = '管理者を認証中…';
+      if (!email || !authPassword) { archiveSaveStatus.textContent = '先にFirebase Admin EmailとPasswordを入力してください。'; return; }
+      archiveSaveButton.disabled = true; archiveSaveStatus.textContent = '画像3枚の設定を保存中…';
       try {
+        if (!firebaseAuth) throw new Error('Firebase Authentication is unavailable.');
         await authPersistenceReady;
         if (firebaseAuth.currentUser?.email !== email) {
           if (firebaseAuth.currentUser) await signOut(firebaseAuth);
           await signInWithEmailAndPassword(firebaseAuth, email, authPassword);
         }
-        const uid = firebaseAuth.currentUser.uid;
-        const updated = {};
-        for (let index = 0; index < slots.length; index++) {
-          const slot = slots[index];
-          const file = slot.querySelector('[name="image"]').files?.[0];
-          let imageUrl = archiveItems[index]?.imageUrl || fallbackArchive[index].imageUrl;
-          if (file) {
-            const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80) || 'archive-image';
-            const path = `news/archiveImages/${uid}/${index + 1}_${Date.now()}_${safeName}`;
-            const task = uploadBytesResumable(storageRef(firebaseStorage, path), file, { contentType: file.type, cacheControl: 'public,max-age=3600' });
-            imageUrl = await new Promise((resolve, reject) => {
-              task.on('state_changed', snapshot => {
-                const percent = Math.round(snapshot.bytesTransferred / snapshot.totalBytes * 100);
-                archiveSaveStatus.textContent = `画像 ${index + 1}/3 をアップロード中… ${percent}%`;
-              }, reject, async () => {
-                try { resolve(await getDownloadURL(task.snapshot.ref)); } catch (error) { reject(error); }
-              });
-            });
-          }
-          updated[String(index + 1)] = {
-            imageUrl,
-            title: slot.querySelector('[name="title"]').value.trim(),
-            description: slot.querySelector('[name="description"]').value.trim(),
-            eyebrow: slot.querySelector('[name="eyebrow"]').value.trim(),
-            tape: slot.querySelector('[name="tape"]').value.trim(),
-            frame: fallbackArchive[index].frame,
+        for (const item of document.querySelectorAll('.archive-admin-item')) {
+          const slot = item.dataset.slot;
+          const existing = await new Promise((resolve, reject) => {
+            onValue(ref(database, `latestNews/archiveImages/${slot}`), snap => resolve(snap.val() || {}), reject, { onlyOnce: true });
+          });
+          const selected = item.querySelector('[data-field="file"]').files?.[0];
+          const imageData = selected ? await compressImageFile(selected) : existing.imageData;
+          if (!imageData) throw new Error(`画像${slot}枚目を選択してください（初回保存時）。`);
+          const value = {
+            imageData,
+            title: item.querySelector('[data-field="title"]').value.trim(),
+            description: item.querySelector('[data-field="description"]').value.trim(),
+            eyebrow: item.querySelector('[data-field="eyebrow"]').value.trim(),
+            tape: item.querySelector('[data-field="tape"]').value.trim(),
+            frame: item.querySelector('[data-field="frame"]').value.trim(),
             updatedAt: Date.now()
           };
+          if (!value.title) throw new Error(`画像${slot}枚目の見出しを入力してください。`);
+          await set(ref(database, `latestNews/archiveImages/${slot}`), value);
         }
-        archiveSaveStatus.textContent = '画像設定を保存中…';
-        await set(archiveImagesRef, updated);
-        archiveItems = Object.values(updated);
-        renderArchive(archiveItems);
-        archiveSaveStatus.textContent = '保存しました。「失われた映像」に反映されました。';
-        slots.forEach(slot => { slot.querySelector('[name="image"]').value = ''; });
-        archivePreviewURLs.forEach((url, index) => {
-          if (url) URL.revokeObjectURL(url);
-          archivePreviewURLs[index] = '';
-        });
-        populateArchiveEditor();
-        archiveSaveStatus.textContent = '保存しました。「失われた映像」に反映されました。';
+        archiveSaveStatus.textContent = '保存しました。公開ページの3枚に反映されました。';
+        document.querySelectorAll('.archive-admin-item [data-field="file"]').forEach(input => input.value = '');
       } catch (error) {
         console.error('Archive image save failed:', error);
-        archiveSaveStatus.textContent = error?.code?.startsWith('auth/')
-          ? 'Firebase Authのメール・パスワードを確認してください。'
-          : error?.code?.startsWith('storage/')
-            ? '画像アップロードに失敗しました。Firebase Storageの有効化とStorageルールを確認してください。'
-            : '保存できません。Realtime Databaseルールの管理者UIDを確認してください。';
-      } finally {
-        archiveSaveButton.disabled = false;
-      }
+        archiveSaveStatus.textContent = error?.code?.startsWith('auth/') ? 'Firebase Authのメール・パスワードを確認してください。' : (error.message || '保存できません。Realtime Databaseルールを確認してください。');
+      } finally { archiveSaveButton.disabled = false; }
     });
   </script>
 </body>
