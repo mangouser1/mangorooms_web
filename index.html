@@ -95,7 +95,30 @@
       font-size: 11px; letter-spacing: .12em; transition: background .2s, color .2s, border-color .2s;
     }
     .button:hover, .button:focus-visible { background: var(--yellow); color: var(--ink); border-color: var(--yellow); outline: none; }
-    .button--primary { background: rgba(230,216,95,.13); }
+    .button--primary {
+      min-width: 278px; height: 76px; padding: 0 30px; position: relative; overflow: hidden;
+      border: 1px solid rgba(193, 54, 43, .78);
+      background: linear-gradient(110deg, rgba(40, 10, 8, .92), rgba(12, 12, 8, .96));
+      color: #e5d9bd; font-size: 15px; font-weight: 600; letter-spacing: .2em;
+      text-shadow: 0 0 9px rgba(194, 43, 34, .48);
+      box-shadow: 0 0 0 1px rgba(130, 28, 23, .18), 0 0 26px rgba(132, 24, 19, .18), inset 0 0 22px rgba(117, 25, 20, .13);
+      animation: eerie-pulse 4.8s ease-in-out infinite;
+    }
+    .button--primary::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(180deg, transparent 0 5px, rgba(255,255,255,.035) 6px, transparent 7px);
+      opacity: .45;
+    }
+    .button--primary .button-arrow { color: #c84b3e; font-size: 20px; text-shadow: 0 0 10px rgba(200,45,35,.8); }
+    .button--primary:hover, .button--primary:focus-visible {
+      background: linear-gradient(110deg, rgba(82, 17, 13, .96), rgba(24, 10, 8, .98));
+      color: #fff0d6; border-color: #c34b40; box-shadow: 0 0 32px rgba(173, 35, 28, .35), inset 0 0 25px rgba(173,35,28,.18);
+    }
+    @keyframes eerie-pulse {
+      0%, 88%, 100% { box-shadow: 0 0 0 1px rgba(130,28,23,.18), 0 0 22px rgba(132,24,19,.14), inset 0 0 22px rgba(117,25,20,.12); }
+      91% { box-shadow: 0 0 0 1px rgba(193,54,43,.4), 0 0 34px rgba(190,35,27,.34), inset 0 0 28px rgba(160,25,20,.2); }
+      94% { box-shadow: 0 0 0 1px rgba(130,28,23,.18), 0 0 12px rgba(132,24,19,.1), inset 0 0 22px rgba(117,25,20,.12); }
+    }
     .button-arrow { font-size: 15px; }
     .hero-frame { position: relative; border: 1px solid rgba(230,216,95,.48); padding: 8px; background: rgba(5,6,4,.68); box-shadow: 0 22px 70px rgba(0,0,0,.55); }
     .hero-frame img, .hero-frame video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:50% 50%; filter:sepia(.18) saturate(.82) brightness(.7) contrast(1.12); background:#050604; }
@@ -109,8 +132,6 @@
     .crosshair::after { height: 16px; width: 1px; left: 7px; }
     .hero-meta { display: flex; gap: 30px; margin-top: 14px; color: var(--muted); font-size: 9px; letter-spacing: .14em; }
     .hero-meta b { color: var(--paper); font-weight: 400; }
-    .scroll-hint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); color: var(--muted); font-size: 9px; letter-spacing: .18em; display: flex; align-items: center; gap: 10px; }
-    .scroll-hint::after { content: ""; height: 24px; width: 1px; background: linear-gradient(var(--yellow), transparent); position: absolute; left: 50%; top: 21px; }
 
     .ticker { overflow: hidden; border-block: 1px solid var(--line); background: rgba(188,174,67,.035); color: var(--yellow); white-space: nowrap; }
     .ticker-track { width: max-content; display: flex; gap: 38px; padding: 13px 0; font-size: 9px; letter-spacing: .22em; animation: ticker 38s linear infinite; }
@@ -240,12 +261,12 @@
       .hero-jp { margin-top: 24px; }
       .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
       .button { min-width: 0; width: 100%; height: 49px; padding: 0 10px; font-size: 9px; }
+      .button--primary { min-width: 0; height: 68px; font-size: 13px; letter-spacing: .18em; }
       .hero-frame { padding: 5px; }
       .frame-label { left: 14px; right: 14px; top: 13px; }
       .frame-bottom { left: 14px; right: 14px; bottom: 13px; }
       .hero-frame::after { inset: 5px; }
       .hero-meta { gap: 15px; font-size: 8px; }
-      .scroll-hint { bottom: 14px; }
       .section { padding: 72px 0; }
       .section-head { display: block; margin-bottom: 25px; }
       .section-intro { margin-top: 18px; }
@@ -295,7 +316,6 @@
           <figcaption class="frame-bottom"><span>SEP 14 1993 &nbsp; 03:12:14 AM</span><span>ROOM PJD1K</span></figcaption>
         </figure>
       </div>
-      <div class="scroll-hint">SCROLL TO DESCEND</div>
     </section>
 
     <section class="section archive-section" id="archive">
