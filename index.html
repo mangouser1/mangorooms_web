@@ -322,14 +322,10 @@
 
     <section class="section archive-section" id="archive">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div><p class="section-kicker">02 / RECOVERED MEDIA</p><h2>失われた映像</h2></div>
-          <p class="section-intro">破損したテープから復元された静止画。<br>撮影者の記録は、ここで途切れている。</p>
-        </div>
         <div class="archive-grid" id="archive-grid">
-          <article class="archive-card reveal"><div class="archive-image"><span class="archive-stamp">● RECOVERED</span><img src="assets/exit-door.jpg" alt="黄色い壁の通路に現れた緑色の出口" loading="lazy"><span class="archive-index">FRAME 001 / 24 FPS</span></div><div class="archive-copy"><span class="eyebrow">CAM 01 — 03:26 AM</span><h3>出口の向こう</h3><p>扉の先から、誰かがこちらを見ている。</p><div class="archive-time">TAPE: BKR_0001 &nbsp; / &nbsp; SIGNAL 42%</div></div></article>
-          <article class="archive-card reveal"><div class="archive-image"><span class="archive-stamp">● RECOVERED</span><img src="assets/red-corridor.jpg" alt="赤茶色の照明が落ちる、空の廊下" loading="lazy"><span class="archive-index">FRAME 008 / 24 FPS</span></div><div class="archive-copy"><span class="eyebrow">CAM 02 — 03:20 AM</span><h3>赤い部屋</h3><p>照明の色が変わった。壁の向こうで足音がする。</p><div class="archive-time">TAPE: BKR_0002 &nbsp; / &nbsp; SIGNAL 31%</div></div></article>
-          <article class="archive-card reveal"><div class="archive-image"><span class="archive-stamp">● RECOVERED</span><img src="assets/unknown-entity.jpg" alt="暗い廊下に現れた、不明な人影" loading="lazy"><span class="archive-index">FRAME 014 / 24 FPS</span></div><div class="archive-copy"><span class="eyebrow">CAM 03 — 03:16 AM</span><h3>未確認の影</h3><p>ライトの前に、説明できない輪郭が浮かんだ。</p><div class="archive-time">TAPE: BKR_0003 &nbsp; / &nbsp; SIGNAL 09%</div></div></article>
+          <article class="archive-card reveal"><div class="archive-image"><img src="assets/exit-door.jpg" alt="黄色い壁の通路に現れた緑色の出口" loading="lazy"></div></article>
+          <article class="archive-card reveal"><div class="archive-image"><img src="assets/red-corridor.jpg" alt="赤茶色の照明が落ちる、空の廊下" loading="lazy"></div></article>
+          <article class="archive-card reveal"><div class="archive-image"><img src="assets/unknown-entity.jpg" alt="暗い廊下に現れた、不明な人影" loading="lazy"></div></article>
         </div>
       </div>
     </section>
@@ -401,7 +397,7 @@
               </section>
               <section class="admin-section" aria-labelledby="archive-admin-title">
                 <p class="dialog-kicker">FOUND FOOTAGE / IMAGE ARCHIVE</p>
-                <h3 id="archive-admin-title">失われた映像を管理</h3>
+                <h3 id="archive-admin-title">画像を管理</h3>
                 <p class="admin-section-intro">3枚の画像と表示内容を編集できます。画像は圧縮してRealtime Databaseへ直接保存します。</p>
                 <div class="archive-admin-grid" id="archive-admin-grid">
                   <div class="archive-admin-item" data-slot="1"><h4>IMAGE SLOT 001</h4><label>画像<input type="file" data-field="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><img class="archive-admin-preview" data-field="preview" alt="画像プレビュー" hidden><label>見出し<input data-field="title" maxlength="50" value="出口の向こう"></label><label>説明<textarea data-field="description" maxlength="240">扉の先から、誰かがこちらを見ている。</textarea></label><label>カメラ・時刻<input data-field="eyebrow" maxlength="60" value="CAM 01 — 03:26 AM"></label><label>テープ情報<input data-field="tape" maxlength="80" value="TAPE: BKR_0001 / SIGNAL 42%"></label><label>フレーム番号<input data-field="frame" maxlength="40" value="FRAME 001 / 24 FPS"></label></div>
@@ -557,17 +553,9 @@
         const item = saved[String(index + 1)] || {};
         const article = document.createElement('article'); article.className = 'archive-card reveal is-visible';
         const imageWrap = document.createElement('div'); imageWrap.className = 'archive-image';
-        const stamp = document.createElement('span'); stamp.className = 'archive-stamp'; stamp.textContent = '● RECOVERED';
         const image = document.createElement('img'); image.loading = 'lazy'; image.alt = item.title || fallback.title;
         image.src = (typeof item.imageData === 'string' && item.imageData.startsWith('data:image/')) ? item.imageData : fallback.image;
-        const frame = document.createElement('span'); frame.className = 'archive-index'; frame.textContent = item.frame || fallback.frame;
-        imageWrap.append(stamp, image, frame);
-        const copy = document.createElement('div'); copy.className = 'archive-copy';
-        const eyebrow = document.createElement('span'); eyebrow.className = 'eyebrow'; eyebrow.textContent = item.eyebrow || fallback.eyebrow;
-        const title = document.createElement('h3'); title.textContent = item.title || fallback.title;
-        const description = document.createElement('p'); description.textContent = item.description || fallback.description;
-        const tape = document.createElement('div'); tape.className = 'archive-time'; tape.textContent = item.tape || fallback.tape;
-        copy.append(eyebrow, title, description, tape); article.append(imageWrap, copy); grid.append(article);
+        imageWrap.append(image); article.append(imageWrap); grid.append(article);
       });
     }
     renderArchive();
